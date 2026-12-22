@@ -143,7 +143,8 @@ h2{font-size:17px;font-weight:400;margin:0 0 8px}
 .lb .bar{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
 .lb .stage{display:grid;place-items:center;padding:16px 0;min-height:0}
 .lb .stage>*{max-width:100%;max-height:100%;width:auto;height:100%}
-.lb .stage>img{width:100%;height:100%;object-fit:contain}
+.lb .stage{position:relative}
+.lb .stage>img{position:absolute;left:0;top:16px;width:100%;height:calc(100% - 32px);object-fit:contain}
 .lb .foot{display:flex;justify-content:space-between;align-items:end;gap:16px}
 .lb .nav{display:flex;gap:4px}
 .lb .nav button,.lb .x{min-width:44px;min-height:44px;font-size:15px;color:var(--mute)}
@@ -271,32 +272,31 @@ h2{font-size:17px;font-weight:400;margin:0 0 8px}
 const SERIES = {
   fresques: {
     titre: "Fresques",
-    fit: "contain",
     intro: "Murales et projets urbains, en Belgique et à l'étranger.",
     oeuvres: [
-      { titre: "Soul of my soul", annee: "2024", lieu: "Kampala, Ouganda", technique: "Fresque murale", format: "", image: "images/fresques/soul-of-my-soul.jpg",
+      { titre: "Soul of my soul", annee: "2024", lieu: "Kampala, Ouganda", technique: "Fresque murale", format: "", image: "images/fresques/soul-of-my-soul.jpg", vignette: "images/fresques/vignettes/soul-of-my-soul.jpg",
         description: "" },
-      { titre: "Change of perception", annee: "2024", lieu: "Bruxelles, Belgique", technique: "Fresque murale", format: "26 × 10 m", image: "images/fresques/change-of-perception.jpg",
+      { titre: "Change of perception", annee: "2024", lieu: "Bruxelles, Belgique", technique: "Fresque murale", format: "26 × 10 m", image: "images/fresques/change-of-perception.jpg", vignette: "images/fresques/vignettes/change-of-perception.jpg",
         description: "Projet conçu dans le cadre de la célébration des 100 ans du CHU Brugmann, visant à valoriser son histoire, ses équipes et son rôle au service de la santé publique." },
-      { titre: "Suka mapata / Sky is the limit", annee: "2022", lieu: "Kinshasa, RDC", technique: "Fresque murale", format: "", image: "images/fresques/suka-mapata.jpg",
+      { titre: "Suka mapata / Sky is the limit", annee: "2022", lieu: "Kinshasa, RDC", technique: "Fresque murale", format: "", image: "images/fresques/suka-mapata.jpg", vignette: "images/fresques/vignettes/suka-mapata.jpg",
         description: "" },
-      { titre: "Dansaert legacy", annee: "2020", lieu: "Bruxelles, Belgique", technique: "Terrain de basketball peint", format: "28 × 15 m", image: "images/fresques/dansaert-legacy.jpg",
+      { titre: "Dansaert legacy", annee: "2020", lieu: "Bruxelles, Belgique", technique: "Terrain de basketball peint", format: "28 × 15 m", image: "images/fresques/dansaert-legacy.jpg", vignette: "images/fresques/vignettes/dansaert-legacy.jpg",
         description: "Le projet a permis de valoriser le terrain de basketball de la place du Nouveau Marché aux Grains, un lieu mythique du basket grâce à l’œuvre Dansaert Legacy. La fresque réalisée a transformé cet espace en un symbole vibrant de diversité, d’énergie et d’expression urbaine, tout en renforçant l’identité culturelle et sportive du quartier en partenariat avec Bball in the sky." },
-      { titre: "Oulad el hijra / Son of migration", annee: "2019", lieu: "Anvers, Belgique", technique: "Fresque murale", format: "", image: "images/fresques/oulad-el-hijra.jpg",
+      { titre: "Oulad el hijra / Son of migration", annee: "2019", lieu: "Anvers, Belgique", technique: "Fresque murale", format: "", image: "images/fresques/oulad-el-hijra.jpg", vignette: "images/fresques/vignettes/oulad-el-hijra.jpg",
         description: "" },
-      { titre: "Imaginaire collectif", annee: "2021", lieu: "Site Rempart des Moines, Bruxelles", technique: "Fresque murale", format: "9 × 24 m", image: "images/fresques/imaginaire-collectif.jpg",
+      { titre: "Imaginaire collectif", annee: "2021", lieu: "Site Rempart des Moines, Bruxelles", technique: "Fresque murale", format: "9 × 24 m", image: "images/fresques/imaginaire-collectif.jpg", vignette: "images/fresques/vignettes/imaginaire-collectif.jpg",
         description: "À l’initiative du Logement Bruxellois, l’artiste Dema One réalise une fresque monumentale sur l’une des façades du site Rempart des Moines. Mêlant calligraphie arabe et graffiti, l’œuvre porte le message « Imaginaire collectif » et s’inspire des échanges et témoignages recueillis auprès des habitants du quartier.\n\nÀ travers les mots « Joy », « Cool », « Jeugd », « Share » et « Evolutie », issus des témoignages des habitants en réponse à la question « Pour vous, que représente ce quartier ? », Dema One transforme leurs paroles et leurs aspirations en une œuvre collective. Une création porteuse d'énergie positive qui célèbre l'identité, la mémoire et la vie du quartier, malgré les transformations et le relogement progressif de ses habitants." },
-      { titre: "Cynthia Bolingo", annee: "2023", lieu: "Salle de sport Cynthia Bolingo, Bruxelles", technique: "Fresque murale, avec Maïcha", format: "", image: "images/fresques/cynthia-bolingo.jpg",
+      { titre: "Cynthia Bolingo", annee: "2023", lieu: "Salle de sport Cynthia Bolingo, Bruxelles", technique: "Fresque murale, avec Maïcha", format: "", image: "images/fresques/cynthia-bolingo.jpg", vignette: "images/fresques/vignettes/cynthia-bolingo.jpg",
         description: "À la demande de la Ville de Bruxelles, Dema One et Maïcha ont réalisé une œuvre artistique monumentale destinée à habiller les façades extérieures de la nouvelle salle de sport Cynthia Bolingo, inaugurée en mai 2023. Cette création rend hommage à la sprinteuse belge Cynthia Bolingo et raconte sa double culture, entre ses racines congolaises et son identité belge. À travers une composition graphique mêlant leurs univers artistiques, les deux artistes mettent en dialogue les cultures, les origines et le sport, faisant de cette intervention une œuvre qui célèbre la diversité et le parcours de l'athlète." },
-      { titre: "Al Hikma / Sagesse", annee: "2022", lieu: "Maison de repos d'Evere, Bruxelles", technique: "Fresque murale, festival Racines 2022", format: "", image: "images/fresques/al-hikma.jpg",
+      { titre: "Al Hikma / Sagesse", annee: "2022", lieu: "Maison de repos d'Evere, Bruxelles", technique: "Fresque murale, festival Racines 2022", format: "", image: "images/fresques/al-hikma.jpg", vignette: "images/fresques/vignettes/al-hikma.jpg",
         description: "Œuvre réalisée dans le cadre du festival Racines 2022, pour la maison de repos d'Evere. Ce lieu, habité par la mémoire et la présence des aînés, nous invite à poser un regard nouveau sur ce que nous croyons savoir. Au contact de ceux qui ont traversé le temps, nos certitudes se fissurent doucement, et nos connaissances se transforment en questionnements. Car c'est bien là toute la sagesse : accepter de ne pas tout comprendre, et apprendre de ceux qui, par leur vécu, éclairent nos doutes. Al Hikma, c'est ce dialogue silencieux entre les générations, cette transmission invisible qui se tisse dans l'écoute et l'humilité." },
-      { titre: "La Terre est à vous", annee: "2023", lieu: "Artistic Oasis, Bagdad, Irak", technique: "Fresque murale", format: "", image: "images/fresques/la-terre-est-a-vous.jpg",
+      { titre: "La Terre est à vous", annee: "2023", lieu: "Artistic Oasis, Bagdad, Irak", technique: "Fresque murale", format: "", image: "images/fresques/la-terre-est-a-vous.jpg", vignette: "images/fresques/vignettes/la-terre-est-a-vous.jpg",
         description: "C'est à Bagdad, en Irak, lors du tout premier festival de street-art et de graffiti de l'Artistic Oasis, que cette fresque a vu le jour. Elle porte en elle un souffle grave et sacré. Son titre, « الأرض لكم — La Terre est à vous », est emprunté à la voix de Fairuz, qui n'a jamais cessé de chanter pour la Palestine. En hommage au peuple palestinien, elle jaillit comme un cri de couleur et de mémoire face au génocide qu'il traverse. Là où le mur devient promesse, la peinture empêche l'oubli et redonne des racines à l'exil. Un acte d'art et de solidarité — car la beauté, elle aussi, témoigne et résiste." },
-      { titre: "Les Racines", annee: "2021", lieu: "Darna, Bruxelles", technique: "Fresque murale", format: "", image: "images/fresques/les-racines.jpg",
+      { titre: "Les Racines", annee: "2021", lieu: "Darna, Bruxelles", technique: "Fresque murale", format: "", image: "images/fresques/les-racines.jpg", vignette: "images/fresques/vignettes/les-racines.jpg",
         description: "Née d'une commande de Darna, la maison des cultures maroco-flamande, cette œuvre « الجذور / Les racines » accompagne une mission essentielle : faire naître la rencontre et le dialogue entre les communautés flamandes et marocaines de Bruxelles et de toute la Flandre. Elle puise dans nos héritages et honore la transmission de nos parents et grands-parents — ceux qui ont quitté leur terre pour immigrer en Belgique, portés par l'espoir d'une vie meilleure et d'un avenir plus lumineux pour leurs enfants. Là où la mémoire s'inscrit dans le geste, l'histoire familiale devient trait d'union." },
-      { titre: "Positive vibration", annee: "2019", lieu: "Gand, Belgique", technique: "Fresque murale", format: "10 × 5 m", image: "images/fresques/positive-vibration.jpg",
+      { titre: "Positive vibration", annee: "2019", lieu: "Gand, Belgique", technique: "Fresque murale", format: "10 × 5 m", image: "images/fresques/positive-vibration.jpg", vignette: "images/fresques/vignettes/positive-vibration.jpg",
         description: "J’ai eu l’honneur de prendre part au Festival d’Art Urbain ‘Sorry, Not Sorry’ avec le projet ‘Beyond The Lines’. Cette œuvre invite chacun à cultiver une attitude positive dans ses actions quotidiennes et à persévérer dans la réalisation de ses objectifs personnels. À travers elle, je souhaite inspirer une dynamique d’accomplissement et de dépassement de soi, rappelant que chaque petit pas nous rapproche de nos rêves." },
-      { titre: "First", annee: "2018", lieu: "Shoreditch, Londres, Royaume-Uni", technique: "Fresque murale", format: "8 × 3 m", image: "images/fresques/first.jpg",
+      { titre: "First", annee: "2018", lieu: "Shoreditch, Londres, Royaume-Uni", technique: "Fresque murale", format: "8 × 3 m", image: "images/fresques/first.jpg", vignette: "images/fresques/vignettes/first.jpg",
         description: "Cette fresque, réalisée en partenariat avec l’association Global Street Art, prend vie au cœur de Shoreditch, le quartier emblématique du street art londonien. L’œuvre témoigne de la puissance de la collaboration artistique tout en incarnant les valeurs fondamentales du projet : créativité urbaine, esprit collectif et dynamisme artistique." }
     ]
   },
@@ -425,15 +425,15 @@ function placeholder(kind, i){
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Image provisoire" preserveAspectRatio="xMidYMid meet">${g}</svg>`;
 }
 function ytId(u){ const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u || "") ? u : ""); }
-function visual(kind, i){
+function visual(kind, i, thumb){
   const o = SERIES[kind].oeuvres[i];
   const yt = ytId(o.youtube);
   if (yt) return `<img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="${esc(o.titre || "Vidéo")}" loading="lazy" onerror="this.style.visibility='hidden'"><span class="play" aria-hidden="true"></span>`;
-  return o.image ? `<img src="${esc(o.image)}" alt="${esc(o.titre || SERIES[kind].titre)}" loading="lazy">` : placeholder(kind, i);
+  return o.image ? `<img src="${esc(thumb && o.vignette || o.image)}" alt="${esc(o.titre || SERIES[kind].titre)}" loading="lazy">` : placeholder(kind, i);
 }
 function artBox(kind, i){
   const o = SERIES[kind].oeuvres[i];
-  return `<div class="art${o.image || o.youtube ? " photo" : ""}${o.youtube ? " yt" : ""}${SERIES[kind].fit === "contain" ? " contain" : ""}">${visual(kind, i)}</div>`;
+  return `<div class="art${o.image || o.youtube ? " photo" : ""}${o.youtube ? " yt" : ""}${SERIES[kind].fit === "contain" ? " contain" : ""}">${visual(kind, i, true)}</div>`;
 }
 function caption(o){
   const l1 = [o.titre ? `<b><bdi>${esc(o.titre)}</bdi></b>` : "", esc(o.annee || "")].filter(Boolean).join(", ");
