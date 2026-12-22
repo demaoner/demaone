@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEMAone, artiste calligraffiti</title>
+<meta name="claude:search" content="Site portfolio sobre et minimaliste de DEMAone, artiste belge du calligraffiti : accueil, à propos et parcours, démarche, galerie (fresques, installations, vidéo, encres) et contact. Beaucoup de blanc, typographie discrète, grille de photos d'œuvres avec visionneuse plein écran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  hushed, an exhibition space: white walls, small labels, the works speak
+   IDEA   a gallery wall with cartels (the small printed labels beside each work)
+   PICTURE the works themselves, large; placeholders are generated fresco, print and ink pieces
+   COLOUR pure white walls, black ink, one grey for labels; night is a dark room
+   TYPE   Jost light/regular throughout, the name in regular, labels small
+   LAYOUT desktop: fixed left column with name and menu, works to the right; phone: slim top bar, menu panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ececec);--mute:light-dark(#7a7a7a,#9a9a9a);--line:light-dark(#e6e6e6,#2a2a2a);--wall:light-dark(#f7f7f6,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+
+/* navigation */
+.side{position:fixed;inset:0 auto 0 0;width:250px;padding:48px 40px;display:flex;flex-direction:column;gap:56px}
+.name{font-size:21px;font-weight:400;letter-spacing:.01em;line-height:1.2}
+.name small{display:block;font-size:13px;color:var(--mute);font-weight:300;margin-top:6px}
+nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:0 0 10px}
+nav a{font-size:15px;color:var(--mute);transition:color .2s}
+nav a:hover,nav a.on{color:var(--ink)}
+nav .sub{margin:10px 0 4px 14px}
+nav .sub li{margin-bottom:6px}
+nav .sub a{font-size:14px}
+.side footer{margin-top:auto;font-size:13px;color:var(--mute)}
+.top{display:none}
+.menu{display:none}
+main{margin-left:250px;padding:48px max(4vw,24px) 80px 24px;min-height:100vh}
+
+/* pages */
+.page{display:none;max-width:1180px;animation:fade .5s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.page{animation:none}nav a{transition:none}}
+h1{font-size:clamp(26px,3vw,34px);font-weight:300;line-height:1.15;margin:0 0 28px;letter-spacing:-.01em}
+h2{font-size:17px;font-weight:400;margin:0 0 8px}
+.lead{max-width:60ch;color:var(--mute);margin:-12px 0 40px}
+.prose{max-width:62ch}
+.prose p{margin:0 0 1.2em}
+.note{font-size:13px;color:var(--mute);margin-top:48px}
+
+/* accueil */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.hero .art{height:min(72vh,720px);background:var(--wall);display:grid;place-items:center;padding:clamp(16px,3vw,40px)}
+.hero .art{position:relative}
+.hero .art>*{position:absolute;inset:clamp(16px,3vw,40px);width:calc(100% - 2*clamp(16px,3vw,40px));height:calc(100% - 2*clamp(16px,3vw,40px));object-fit:contain}
+.cap{font-size:13px;color:var(--mute);line-height:1.5}
+.cap b{font-weight:400;color:var(--ink)}
+.series{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:64px}
+@media (max-width:1100px){.series{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.series a{display:block}
+.series .art{aspect-ratio:1;background:var(--wall);display:grid;place-items:center;padding:14%;transition:opacity .2s}
+.series a:hover .art{opacity:.85}
+.series .art>*{width:100%;height:100%;object-fit:contain}
+.series h2{margin-top:14px}
+
+/* grille d'oeuvres */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:48px 32px}
+.work{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;text-align:left;width:100%}
+.work .art{aspect-ratio:4/5;display:grid;place-items:center;padding:10%;background:var(--wall);transition:opacity .2s}
+.work:hover .art{opacity:.85}
+.work .art>*{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.work .art>svg{width:100%;height:100%}
+.work .cap{margin-top:0;padding-top:14px;border-top:1px solid var(--line)}
+.work .art{margin-bottom:14px}
+.ov{position:absolute;inset:0;background:rgba(10,10,10,.82);color:#f2f2f2;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;opacity:0;transition:opacity .25s;text-align:left;font-size:13px;line-height:1.5;pointer-events:none}
+.ov b{font-weight:400;font-size:15px;color:#fff}
+.ov p{margin:0;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;color:#d6d6d6}
+.work:hover .ov,.work:focus-visible .ov{opacity:1}
+.work:hover .art{opacity:1}
+@media (hover:none){.ov{display:none}}
+.player{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start;margin:0 0 64px}
+.player .scr{background:#111;position:relative;aspect-ratio:16/9;width:100%}
+.player .scr.v{aspect-ratio:9/16;width:min(100%,calc(72vh*9/16));justify-self:center}
+.player .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .scr .off{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;color:#ddd;font-size:15px;padding:16px}
+.player .scr .off a{color:#fff;border:1px solid #fff;padding:10px 18px;justify-self:center}
+.player .info h2{font-size:21px;font-weight:300;margin:0 0 4px}
+.player .info .cap{margin:0 0 16px}
+.player .info .txt{font-size:15px;white-space:pre-line;max-height:60vh;overflow:auto}
+.work.now .cap b{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.player{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (prefers-reduced-motion:reduce){.ov{transition:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.portrait{aspect-ratio:4/5;background:var(--wall)}
+.portrait>*{width:100%;height:100%;object-fit:cover}
+
+.quote{font-size:clamp(22px,2.6vw,30px);font-weight:300;line-height:1.3;max-width:28ch;margin:56px 0 0}
+.empty{color:var(--mute);padding:64px 0;border-top:1px solid var(--line);max-width:60ch}
+.series .art.blank{color:var(--mute);font-size:14px}
+.work .art.photo,.series .art.photo{padding:0;position:relative;overflow:hidden}
+.work .art.photo>img,.series .art.photo>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;box-shadow:none}
+.work .art{aspect-ratio:4/3}
+.cv{margin-top:72px;border-top:1px solid var(--line);padding-top:40px}
+.cv h2{margin-bottom:24px}
+.cvrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cvrow .y{color:var(--mute)}
+.cvrow ul{list-style:none;margin:0;padding:0}
+.cvrow li{margin-bottom:4px}
+.cvrow i{font-style:normal;color:var(--mute)}
+.art.photo.contain{background:var(--wall)}
+.work .art.photo.contain>img,.series .art.photo.contain>img{object-fit:contain}
+.art{position:relative}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.55)}
+.play::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
+.lb .stage>.ytbox{max-width:none;max-height:none;background:#111;position:relative}
+.ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytbox .off{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;color:#ddd;font-size:15px;padding:16px}
+.ytbox .off a{color:#fff;border:1px solid #fff;padding:10px 18px;justify-self:center}
+.art.yt{background:#111}
+.lb .desc{white-space:pre-line;max-height:28vh;overflow:auto;max-width:70ch;font-size:14px;color:var(--mute);margin:8px 0 0}
+.intro{max-width:62ch;margin-top:4px}
+.intro p{margin:0 0 14px;font-size:17px}
+.more{display:inline-block;padding:6px 0;border-bottom:1px solid var(--ink);font-size:15px}
+.more:hover{opacity:.7}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;max-width:820px}
+.contact p{margin:0}
+.contact .k{font-size:13px;color:var(--mute);margin-bottom:4px}
+.contact a{border-bottom:1px solid var(--line)}
+.contact a:hover{border-color:var(--ink)}
+
+/* visionneuse */
+.lb{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;grid-template-rows:auto minmax(0,1fr) auto;padding:20px max(3vw,16px)}
+.lb.on{display:grid}
+.lb .bar{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.lb .stage{display:grid;place-items:center;padding:16px 0;min-height:0}
+.lb .stage>*{max-width:100%;max-height:100%;width:auto;height:100%}
+.lb .stage>img{width:100%;height:100%;object-fit:contain}
+.lb .foot{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.lb .nav{display:flex;gap:4px}
+.lb .nav button,.lb .x{min-width:44px;min-height:44px;font-size:15px;color:var(--mute)}
+.lb button:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .side{display:none}
+  .top{display:flex;position:sticky;top:0;z-index:10;background:var(--bg);justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .top .name{font-size:18px}
+  .top .name small{display:none}
+  .top button{min-height:44px;padding:0 4px;font-size:15px}
+  .menu{display:none;position:fixed;inset:73px 0 0;background:var(--bg);z-index:9;padding:32px 20px}
+  .menu.on{display:block}
+  .menu nav a{font-size:20px}
+  .menu nav .sub a{font-size:17px}
+  .menu nav li{margin-bottom:16px}
+  main{margin:0;padding:28px 20px 64px}
+}
+@media (max-width:600px){
+  .series{gap:24px 14px}
+  .hero .art{height:auto;aspect-ratio:4/5}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 16px}
+  .about{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){.cvrow{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media (max-width:400px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- ===== MENU (ordinateur) ===== -->
+<aside class="side">
+  <a class="name" href="#home">DEMAone<small>Calligraffiti, muralisme</small></a>
+  <nav><ul id="nav1"></ul></nav>
+  <footer>© 2026 DEMAone</footer>
+</aside>
+
+<!-- ===== MENU (téléphone) ===== -->
+<header class="top">
+  <a class="name" href="#home">DEMAone</a>
+  <button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu"><nav><ul id="nav2"></ul></nav></div>
+
+<main>
+
+  <!-- ===== HOME ===== -->
+  <section class="page" id="p-home">
+    <div class="hero">
+      <div class="art" id="hero-art"></div>
+      <p class="cap" id="hero-cap" style="font-size:12px"></p>
+      <div class="intro">
+        <p>DEMAone est un artiste contemporain belgo-marocain, figure du calligraffiti : une discipline qui fusionne graffiti urbain et calligraphie traditionnelle. Entre fresques, encres sur papier et installations en plexiglas, son travail fait dialoguer Orient et Occident à travers l’entrelacement des écritures latines et arabes.</p>
+        <a class="more" href="#about">En savoir plus sur l’artiste <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <p class="quote">Urban art is a canvas for the city’s soul and its people’s voices.</p>
+    <div class="series" id="series"></div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="page" id="p-about">
+    <h1>About</h1>
+    <div class="about">
+      <!-- Pour mettre un portrait : remplacer l'image ci-dessous par images/portrait.jpg -->
+      <div class="portrait" style="background:#fff"><img src="images/calligraphie-dema.jpg" alt="Calligraphie de DEMAone, encre noire sur papier" style="object-fit:contain"></div>
+      <div class="prose">
+        <p>DEMAone est un artiste contemporain belgo-marocain qui s’est imposé comme une figure majeure du calligraffiti, une discipline artistique innovante fusionnant graffiti urbain et calligraphie traditionnelle. Son travail se distingue par une approche unique qui transcende les frontières culturelles, créant un dialogue visuel saisissant entre Orient et Occident à travers l’entrelacement des écritures latines et arabes.</p>
+        <p>Dans ses œuvres, l’artiste déploie une gestuelle à la fois spontanée et maîtrisée, où la vivacité du street art rencontre l’élégance millénaire de la calligraphie. Cette symbiose donne naissance à des compositions qui captent le regard par leur dynamisme tout en invitant à une lecture plus profonde des symboles et des sens qu’elles véhiculent.</p>
+        <p>Sa fresque emblématique «&nbsp;Diversity is power&nbsp;», réalisée en collaboration avec les jeunes de l’ASBL Calame et inaugurée au prestigieux Palais des Beaux-Arts de Bruxelles (BOZAR) en présence du Roi, illustre parfaitement sa vision artistique. Cette œuvre célèbre la diversité culturelle comme source de créativité et de cohésion sociale, thème central dans sa démarche artistique.</p>
+        <p>DEMAONE repousse constamment les limites de son art en explorant de nouveaux supports et techniques. Ses installations en plexiglass témoignent de cette recherche d’innovation, conjuguant transparence et opacité pour créer des œuvres narratives qui questionnent notre perception de l’espace et de la matière. À travers ces créations, il établit un pont entre héritage calligraphique et expression contemporaine, affirmant une signature artistique résolument tournée vers l’avenir.</p>
+      </div>
+    </div>
+    <div class="cv"><h2>Parcours</h2><div id="cv"></div></div>
+  </section>
+
+  <!-- ===== STATEMENT ===== -->
+  <section class="page" id="p-statement">
+    <h1>Statement</h1>
+    <p class="quote" style="margin-top:0">Urban art is a canvas for the city’s soul and its people’s voices.</p>
+    <p class="note">Le texte de démarche complet sera ajouté ici.</p>
+  </section>
+
+  <!-- ===== GALERIE (vue d'ensemble) ===== -->
+  <section class="page" id="p-galerie">
+    <h1>Galerie</h1>
+    <div class="series" id="series2" style="margin-top:0"></div>
+  </section>
+
+  <!-- ===== FRESQUES / PRINTS / ENCRES (remplies par le script) ===== -->
+  <section class="page" id="p-fresques"><h1>Fresques</h1><p class="lead" data-intro="fresques"></p><div class="grid" data-grid="fresques"></div></section>
+  <section class="page" id="p-installations"><h1>Installations</h1><p class="lead" data-intro="installations"></p><div class="grid" data-grid="installations"></div></section>
+  <section class="page" id="p-video"><h1>Vidéo</h1><p class="lead" data-intro="video"></p><div class="player" id="player"></div><div class="grid" data-grid="video"></div></section>
+  <section class="page" id="p-encres"><h1>Encres</h1><p class="lead" data-intro="encres"></p><div class="grid" data-grid="encres"></div></section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="page" id="p-contact">
+    <h1>Contact</h1>
+    <p class="lead" style="margin-top:0">Pour une commande de fresque, une installation, une exposition ou un projet avec des jeunes, écrivez-moi.</p>
+    <div class="contact">
+      <div><p class="k">E-mail</p><p><a href="mailto:demaone@gmail.com">demaone@gmail.com</a></p></div>
+      <div><p class="k">Téléphone</p><p><a href="tel:+32493110121">+32 493 11 01 21</a></p></div>
+      <div><p class="k">Instagram</p><p><a href="https://www.instagram.com/demacnn/" target="_blank" rel="noopener">@demacnn</a></p></div>
+      <div><p class="k">Basé à</p><p>Bruxelles, Belgique</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== VISIONNEUSE ===== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Œuvre">
+  <div class="bar"><span id="lb-n"></span><button class="x" id="lb-x" aria-label="Fermer">Fermer</button></div>
+  <div class="stage" id="lb-stage"></div>
+  <div class="foot"><p class="cap" id="lb-cap"></p><div class="nav"><button id="lb-p" aria-label="Œuvre précédente">←</button><button id="lb-nx" aria-label="Œuvre suivante">→</button></div></div>
+</div>
+
+<script>
+{
+/* =========================================================
+   VOS ŒUVRES : modifiez seulement cette partie.
+   Pour chaque œuvre : titre, année, technique, format, et image.
+   Déposez vos photos dans images/fresques, images/prints, images/encres
+   puis écrivez le chemin, par ex. image: "images/fresques/arche.jpg".
+   Tant que image est vide, une image provisoire est dessinée.
+   ========================================================= */
+const SERIES = {
+  fresques: {
+    titre: "Fresques",
+    intro: "Murales et projets urbains, en Belgique et à l'étranger.",
+    oeuvres: [
+      { titre: "Soul of my soul", annee: "2024", lieu: "Kampala, Ouganda", technique: "Fresque murale", format: "", image: "images/fresques/soul-of-my-soul.jpg",
+        description: "" },
+      { titre: "Change of perception", annee: "2023", lieu: "Bruxelles, Belgique", technique: "Fresque murale", format: "26 × 10 m", image: "images/fresques/change-of-perception.jpg",
+        description: "Projet conçu dans le cadre de la célébration des 100 ans du CHU Brugmann, visant à valoriser son histoire, ses équipes et son rôle au service de la santé publique." },
+      { titre: "Suka mapata / Sky is the limit", annee: "2022", lieu: "Kinshasa, RDC", technique: "Fresque murale", format: "", image: "images/fresques/suka-mapata.jpg",
+        description: "" },
+      { titre: "Dansaert legacy", annee: "2020", lieu: "Bruxelles, Belgique", technique: "Terrain de basketball peint", format: "28 × 15 m", image: "images/fresques/dansaert-legacy.jpg",
+        description: "Le projet a permis de valoriser le terrain de basketball de la place du Nouveau Marché aux Grains, un lieu mythique du basket grâce à l’œuvre Dansaert Legacy. La fresque réalisée a transformé cet espace en un symbole vibrant de diversité, d’énergie et d’expression urbaine, tout en renforçant l’identité culturelle et sportive du quartier en partenariat avec Bball in the sky." },
+      { titre: "Oulad el hijra / Son of migration", annee: "2019", lieu: "Anvers, Belgique", technique: "Fresque murale", format: "", image: "images/fresques/oulad-el-hijra.jpg",
+        description: "" },
+      { titre: "Positive vibration", annee: "2019", lieu: "Gand, Belgique", technique: "Fresque murale", format: "10 × 5 m", image: "images/fresques/positive-vibration.jpg",
+        description: "J’ai eu l’honneur de prendre part au Festival d’Art Urbain ‘Sorry, Not Sorry’ avec le projet ‘Beyond The Lines’. Cette œuvre invite chacun à cultiver une attitude positive dans ses actions quotidiennes et à persévérer dans la réalisation de ses objectifs personnels. À travers elle, je souhaite inspirer une dynamique d’accomplissement et de dépassement de soi, rappelant que chaque petit pas nous rapproche de nos rêves." },
+      { titre: "First", annee: "2018", lieu: "Shoreditch, Londres, Royaume-Uni", technique: "Fresque murale", format: "8 × 3 m", image: "images/fresques/first.jpg",
+        description: "Cette fresque, réalisée en partenariat avec l’association Global Street Art, prend vie au cœur de Shoreditch, le quartier emblématique du street art londonien. L’œuvre témoigne de la puissance de la collaboration artistique tout en incarnant les valeurs fondamentales du projet : créativité urbaine, esprit collectif et dynamisme artistique." }
+    ]
+  },
+  installations: {
+    titre: "Installations",
+    intro: "Plexiglas, bois découpé, lumière et photographie.",
+    oeuvres: [
+      { titre: "Art don't sleep", annee: "2026", lieu: "", technique: "Installation en plexiglas", format: "", image: "images/installations/art-dont-sleep.jpg",
+        description: "" },
+      { titre: "L’art est résistance", annee: "2025", lieu: "Exposition collective CNN360, Bruxelles", technique: "Découpe bois et suspensions plexiglas", format: "", image: "images/installations/l-art-est-resistance.jpg",
+        description: "L’installation L’art est résistance, présentée dans le cadre de l’exposition collective CNN360, interroge le rôle de l’art comme espace d’expression, de mémoire et de résistance face aux tensions sociales et culturelles." },
+      { titre: "Compassion", annee: "2025", lieu: "Exposition collective, MAS Museum, Anvers", technique: "Découpe bois et suspensions plexiglas", format: "", image: "images/installations/compassion.jpg",
+        description: "« Celui qui mange jusqu’à être rassasié alors que son voisin, à ses côtés, a faim, n’est pas un croyant. » Ressentir ou montrer de la compassion est propre à l’être humain et a de nombreuses facettes. L’exposition « Compassion » montre comment nous l’exprimons à travers les époques, les cultures et les visions du monde." },
+      { titre: "Kalila wa Dimna", annee: "2022", lieu: "", technique: "Plexiglas gravé, lumière et couleur", format: "", image: "images/installations/kalila-wa-dimna.jpg",
+        description: "Installation is an exploration of friendship in all its forms through a play with light, colours and transparency - a friendship between Kalila wa Dimna’s ‘Four Friends’ the deer, the mouse, the turtle, and the crow. Each friend is depicted on etched plexiglass pieces inspired by Islamic geometry and manuscript painting." },
+      { titre: "La religion est amour", annee: "2020", lieu: "Wollah, Van Eyck Was Here !, Gand. Avec Beyond the Lines et VOEM", technique: "Plexiglas découpe laser et photos sur toiles transparentes", format: "", image: "images/installations/la-religion-est-amour.jpg",
+        description: "Pour l’événement ‘Wollah, Van Eyck Was Here !’, Yannick Sas et moi avons créé une installation artistique fusionnant plexiglas et photographie. Au cœur de cette œuvre se trouve une démarche collaborative unique avec les habitants du quartier, qui nous ont confié leur vision personnelle du divin. À travers un jeu de reflets et de perspectives, l’installation crée une mise en abyme où les habitants deviennent eux-mêmes icônes, ouvrant ainsi une méditation profonde sur la spiritualité contemporaine et le lien social qui unit la communauté." }
+    ]
+  },
+  /* Vidéos : coller le lien YouTube, par ex. { titre: "Fresque en cours", annee: "2024", youtube: "https://youtu.be/XXXXXXXXXXX" } */
+  video: { titre: "Vidéo", intro: "", oeuvres: [
+      { titre: "Mémoire tatouée", annee: "2014", lieu: "Espace Magh, Bruxelles", technique: "Exposition, installation", format: "", youtube: "https://www.youtube.com/watch?v=xdycOcbTK5s",
+        description: "Cette exposition évoque l'espace et le temps écoulés depuis l'arrivée massive de l'immigration marocaine. Une installation pour se faire raconter une histoire, des histoires, des trajectoires de vies. Celles qui aboutissent à un cheminement voulu ou non, celles qui forcent le respect et qui s'imposent.\n\nUne structure qui veut être un objet pluriel, qui raconte de multiples histoires sous forme de textes, de sons et de lumières. Un rappel de nos racines, de nos rythmes qui narrent une transhumance et nos questionnements.\n\nA partir du texte d'Abdelkébir Khatibi, La Mémoire tatouée, des fragments de textes et de mots sont sélectionnés pour construire une autre histoire, celle de cette immigration. Pour en dessiner des courbes, des contours, des idéogrammes, des voyelles et des consonnes. Des vidéos qui racontent l'immigration, des sons qui plantent le décor, des couleurs qui réchauffent les coeurs et des rencontres pour s'émouvoir et se souvenir, pour rire et pour réfléchir sur notre espace au sein de cette ville et de ce territoire." },
+      { titre: "Dansaert Legacy", annee: "2020", lieu: "Place du Nouveau Marché aux Grains, Bruxelles", technique: "", format: "", youtube: "https://www.youtube.com/shorts/jWiwaUsyyu0", vertical: true,
+        description: "Une fresque artistique sur le terrain de basket emblématique de la place du Nouveau Marché aux Grains, dans le quartier Dansaert à Bruxelles. Portée par l’organisation Bball in the Sky et l’artiste bruxellois Dema One, cette initiative vise à faire dialoguer l’art urbain et la culture basket en donnant une nouvelle identité visuelle à cet espace de rencontre historique. Ayant grandi dans le quartier et entretenant un lien particulier avec la culture du basket et du graffiti, Dema One apporte une dimension personnelle à cette intervention. À travers son langage graphique, il transforme le terrain en un espace d’expression artistique qui valorise la pratique sportive en plein air, encourage les rencontres entre générations et cultures et réaffirme le rôle du street art dans la réappropriation positive de l’espace public." },
+      { titre: "Strange Fruits", annee: "2020", lieu: "", technique: "Calligraphie", format: "", youtube: "https://youtu.be/iRRval5osvI",
+        description: "Calligraphie inspirée de Strange Fruit, chanson emblématique interprétée par Nina Simone, qui dénonce la ségrégation raciale, le racisme et les violences subies par les communautés afro-américaines. À travers le geste calligraphique, l’œuvre propose une interprétation visuelle de cette mémoire douloureuse et rend hommage à la force de l’art comme moyen de dénonciation, de résistance et de transmission." },
+      { titre: "The First", annee: "2018", lieu: "Shoreditch, Londres", technique: "", format: "", youtube: "https://youtu.be/_-OZ9-X7wPE",
+        description: "Réalisée à Shoreditch, Londres, dans le cadre d’une collaboration avec Global Street Art, cette œuvre associe le lettrage arabe « الأول » (The First) à une citation emblématique du groupe hip-hop Dilated Peoples : « Worst come to worst, my peoples come first ». Une phrase forte qui célèbre la solidarité, la loyauté et l’importance de la communauté. À travers cette composition, Dema One fait dialoguer calligraphie arabe, culture hip-hop et expression urbaine, transformant les mots en un langage visuel qui porte des valeurs de partage, d’identité et d’appartenance." },
+      { titre: "Faith of Love – إيمان الحب", annee: "2020", lieu: "Arteveldehogeschool, campus de Mariakerke, Gand", technique: "", format: "", youtube: "https://youtu.be/46bNKUrA8uE",
+        description: "Réalisée en 2020 pour Arteveldehogeschool, sur le campus de Mariakerke à Gand, cette œuvre de Dema One explore le thème de la foi et de l'amour à travers le langage de la calligraphie arabe. Intitulée Faith of Love (إيمان الحب), elle met en avant la dimension universelle de ces valeurs et leur capacité à rapprocher les cultures et les individus. À travers son geste calligraphique, Dema One transforme les lettres arabes en une composition graphique contemporaine, où tradition, spiritualité et expression urbaine se rencontrent." },
+      { titre: "End of Days", annee: "2020", lieu: "", technique: "Calligraphie sur papier", format: "", youtube: "https://youtu.be/0yZ-cihwOO0",
+        description: "Réalisée durant la période du Covid-19, cette calligraphie sur papier puise son inspiration dans le morceau End of Days de Vinnie Paz. Dans un contexte marqué par l'incertitude, l'isolement et les questionnements sur l'avenir, Dema One transpose l'atmosphère sombre et intense du morceau dans une composition calligraphique. L'œuvre explore les thèmes de la finitude, de la fragilité humaine et des bouleversements du monde, en faisant dialoguer l'énergie du hip-hop avec la puissance expressive de la calligraphie." }
+    ], vide: "Les vidéos seront bientôt en ligne." },
+  encres: {
+    titre: "Encres",
+    intro: "Calligraphies à l'encre sur papier.",
+    fit: "contain",
+    oeuvres: [
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-01.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-02.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-03.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-04.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-05.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-06.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-07.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-08.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-09.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-10.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-11.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-12.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-13.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-14.jpg", description: "" },
+      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-15.jpg", description: "" },
+      { titre: "Force et honneur", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-16.jpg", description: "" }
+    ]
+  }
+};
+/* Photo de la page d'accueil et son crédit (laisser credit: "" s'il n'y en a pas) */
+const ACCUEIL = { image: "images/demaone-atelier.jpg", alt: "DEMAone en train de calligraphier à l'atelier", credit: "" };
+
+/* Parcours (page About) */
+const PARCOURS = [
+  ["2025", ["Solo exhibition « L’art est résistance », Montpellier, France", "« Art fair », Istanbul, Turquie", "Exposition collective « CNN360 », Bruxelles"]],
+  ["2024", ["Expositions collectives « Call It Grafik », Bruxelles, et « Gesu is Back », Saint-Josse", "Festivals « Urban Syndrome », Dresde, « City Jam Bxl », Molenbeek, « Haven Wall Jam », Anvers", "Murales : Foyer Schaerbeekois, 150 ans ; terrain de basketball « Le Stade », Bruxelles ; 60 ans de l’immigration marocaine, Bruxelles ; CHU Brugmann « Change of Perception », Schaerbeek"]],
+  ["2023", ["Solo exhibition « Ma Bine Wa Bine », Bruxelles", "Festivals « B-Global Indigenous Hip Hop Festival », Kampala ; « Urban Colors », Conakry ; « The Oasis Artistic », Bagdad ; « Parcours Street Art », Bruxelles", "Murales : terrain de basketball « Respect », Anderlecht ; « Cynthia Bolingo », Bruxelles"]],
+  ["2022", ["Murale, Fondation Habiba & Ahmed, Bruxelles"]],
+  ["2021", ["Murales : avec Kool Koor « Tribute and Respect », Schaerbeek ; « Nature », La Louvière ; « Imaginaire Collectif », Bruxelles ; Stade d’Ixelles « Champions »", "Tunnel Visie « Liberty », Mol"]],
+  ["2020", ["Exposition « Wollah Van Eyck Was Here! », Gand", "Murales : « Musée à ciel ouvert », Toulouse ; « Dansaert Legacy », Bruxelles ; « Beyond the Lines » pour Sorry Not Sorry, Gand ; « Diversity is Power », fête nationale, Bozar, Bruxelles ; Van Artevelde Hogeschool, Gand"]],
+  ["2019", ["Festivals « Human(art)istic Festival », « L’art Court les Rues », Toulouse, « Hip Hop Warriors », Meknès", "Murales « Darnafest », Bruxelles ; « Move forward », Meknès"]],
+  ["2017 à 2018", ["Murales et expositions à Washington, Casablanca, Gand et ailleurs"]],
+  ["2014 à 2016", ["Festivals à Dakar, Rio de Janeiro et Dubaï", "Exposition « Inkeye », Bruxelles"]],
+  ["2012 à 2013", ["« Takin’ It to the Streets », Chicago", "Expositions collectives « Rumi Nations », Washington DC ; « Carte de Visite » avec Mom’s de l’espoir, Bruxelles ; « Kalila wa Dimna », Londres"]]
+];
+/* ===================== fin de la partie à modifier ===================== */
+
+/* Tri automatique : de la plus récente à la plus ancienne (les œuvres sans année restent à la fin) */
+for (const k of Object.keys(SERIES)) {
+  const yr = o => parseInt(String(o.annee).match(/\d{4}/)?.[0] || "0", 10);
+  SERIES[k].oeuvres = SERIES[k].oeuvres.map((o, i) => [o, i]).sort((x, y) => yr(y[0]) - yr(x[0]) || x[1] - y[1]).map(x => x[0]);
+}
+const MENU = [["home","Home"],["about","About"],["statement","Statement"],["galerie","Galerie",["fresques","installations","video","encres"]],["contact","Contact"]];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---- images provisoires dessinées ---- */
+const RATIOS = { fresques:[1.4,0.8,1.6,1,1.25,2], prints:[0.72,0.8,0.75,0.72,0.7,1], encres:[0.74,0.74,0.67,0.36,0.77,0.75] };
+function rng(seed){ let s = seed * 9973 + 7; return () => (s = s * 16807 % 2147483647) / 2147483647; }
+function placeholder(kind, i){
+  const r = rng(i + kind.length * 31), ratio = RATIOS[kind][i % 6], W = 600, H = Math.round(W / ratio);
+  let g = "";
+  if (kind === "fresques"){
+    const pal = ["#c8964a","#b4553a","#2f4b7c","#d9c3a0","#5f7a5b","#e3a68a"];
+    g += `<rect width="${W}" height="${H}" fill="#ece6da"/>`;
+    g += `<rect y="${H*0.68}" width="${W}" height="${H*0.32}" fill="${pal[(i+3)%6]}" opacity=".55"/>`;
+    for (let k = 0; k < 3; k++){
+      const w = W*(0.22+r()*0.25), x = r()*(W-w), top = H*(0.15+r()*0.3), c = pal[(i+k)%6];
+      g += `<path d="M${x} ${H}V${top+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${top+w/2}V${H}Z" fill="${c}" opacity=".9"/>`;
+    }
+    g += `<circle cx="${W*(0.2+r()*0.6)}" cy="${H*(0.12+r()*0.15)}" r="${W*0.07}" fill="${pal[(i+1)%6]}"/>`;
+    for (let k = 0; k < 160; k++) g += `<circle cx="${r()*W}" cy="${r()*H}" r="${0.6+r()*1.6}" fill="#000" opacity="${0.03+r()*0.05}"/>`;
+  } else if (kind === "prints"){
+    const inks = [["#e2442f","#1d1d1b","#2b59c3"],["#1d1d1b","#f2b632","#e2442f"],["#2b59c3","#e2442f","#1d1d1b"]][i%3];
+    const m = W*0.12;
+    g += `<rect width="${W}" height="${H}" fill="#f6f3ec"/><g style="mix-blend-mode:multiply">`;
+    g += `<circle cx="${W*(0.35+r()*0.3)}" cy="${H*(0.3+r()*0.15)}" r="${W*(0.18+r()*0.1)}" fill="${inks[0]}" opacity=".92"/>`;
+    const bw = W*(0.3+r()*0.25), bx = m + r()*(W-2*m-bw);
+    g += `<path d="M${bx} ${H-m}V${H*0.55}A${bw/2} ${bw/2} 0 0 1 ${bx+bw} ${H*0.55}V${H-m}Z" fill="${inks[2]}" opacity=".88"/>`;
+    for (let y = H*0.5; y < H-m; y += 9) g += `<line x1="${m}" x2="${W*0.45}" y1="${y}" y2="${y}" stroke="${inks[1]}" stroke-width="2.4"/>`;
+    g += `</g><rect x="${m/2}" y="${m/2}" width="${W-m}" height="${H-m}" fill="none" stroke="#1d1d1b" stroke-width="1" opacity=".25"/>`;
+  } else {
+    g += `<defs><filter id="w${i}"><feGaussianBlur stdDeviation="${6+r()*6}"/></filter></defs><rect width="${W}" height="${H}" fill="#fbfaf7"/>`;
+    for (let k = 0; k < 3; k++) g += `<ellipse cx="${W*(0.3+r()*0.4)}" cy="${H*(0.25+r()*0.5)}" rx="${W*(0.12+r()*0.2)}" ry="${H*(0.06+r()*0.12)}" fill="${i%3===2?'#1e2a44':'#111'}" opacity="${0.08+r()*0.12}" filter="url(#w${i})"/>`;
+    const n = 2 + Math.floor(r()*3);
+    for (let k = 0; k < n; k++){
+      let x = W*(0.15+r()*0.2), y = H*(0.2+r()*0.6), d = `M${x} ${y}`;
+      for (let s = 0; s < 3; s++){ const nx = x + W*(0.15+r()*0.15), ny = H*(0.15+r()*0.7); d += `Q${(x+nx)/2+W*(r()-0.5)*0.3} ${(y+ny)/2+H*(r()-0.5)*0.3} ${nx} ${ny}`; x = nx; y = ny; }
+      g += `<path d="${d}" fill="none" stroke="#111" stroke-width="${3+r()*(k?10:26)}" stroke-linecap="round" opacity="${0.55+r()*0.4}"/>`;
+    }
+    for (let k = 0; k < 5; k++) g += `<circle cx="${r()*W}" cy="${r()*H}" r="${1+r()*4}" fill="#111" opacity=".7"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Image provisoire" preserveAspectRatio="xMidYMid meet">${g}</svg>`;
+}
+function ytId(u){ const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u || "") ? u : ""); }
+function visual(kind, i){
+  const o = SERIES[kind].oeuvres[i];
+  const yt = ytId(o.youtube);
+  if (yt) return `<img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="${esc(o.titre || "Vidéo")}" loading="lazy" onerror="this.style.visibility='hidden'"><span class="play" aria-hidden="true"></span>`;
+  return o.image ? `<img src="${esc(o.image)}" alt="${esc(o.titre || SERIES[kind].titre)}" loading="lazy">` : placeholder(kind, i);
+}
+function artBox(kind, i){
+  const o = SERIES[kind].oeuvres[i];
+  return `<div class="art${o.image || o.youtube ? " photo" : ""}${o.youtube ? " yt" : ""}${SERIES[kind].fit === "contain" ? " contain" : ""}">${visual(kind, i)}</div>`;
+}
+function caption(o){
+  const l1 = [o.titre ? `<b><bdi>${esc(o.titre)}</bdi></b>` : "", esc(o.annee || "")].filter(Boolean).join(", ");
+  const l2 = [o.lieu, o.format].filter(Boolean).map(esc).join(", ");
+  return l1 + (l2 ? "<br>" + l2 : "");
+}
+
+/* ---- menu ---- */
+const navHTML = MENU.map(([id, label, sub]) => `<li><a href="#${id}" data-r="${id}">${label}</a>${sub ? `<ul class="sub">${sub.map(s => `<li><a href="#${s}" data-r="${s}">${SERIES[s].titre}</a></li>`).join("")}</ul>` : ""}</li>`).join("");
+document.getElementById("nav1").innerHTML = navHTML;
+document.getElementById("nav2").innerHTML = navHTML;
+
+/* ---- accueil et galerie ---- */
+document.getElementById("hero-art").innerHTML = `<img src="${esc(ACCUEIL.image)}" alt="${esc(ACCUEIL.alt)}">`;
+document.getElementById("hero-cap").textContent = ACCUEIL.credit;
+const seriesHTML = Object.keys(SERIES).map(k => { const n = SERIES[k].oeuvres.length;
+  return `<a href="#${k}">${n ? artBox(k, n > 1 ? 1 : 0) : `<div class="art blank">Bientôt en ligne</div>`}<h2>${SERIES[k].titre}</h2><p class="cap">${n ? n + (n > 1 ? " œuvres" : " œuvre") : (SERIES[k].vide ? "Bientôt en ligne" : "Série en préparation")}</p></a>`; }).join("");
+document.getElementById("series").innerHTML = seriesHTML;
+document.getElementById("series2").innerHTML = seriesHTML;
+document.getElementById("cv").innerHTML = PARCOURS.map(([y, items]) => `<div class="cvrow"><div class="y">${esc(y)}</div><ul>${items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("");
+
+function overlay(o){
+  const head = [o.titre, o.annee].filter(Boolean).map(t => `<bdi>${esc(t)}</bdi>`).join(", ");
+  const body = o.description || [o.technique, o.lieu, o.format].filter(Boolean).join(" · ");
+  if (!head && !body) return "";
+  return `<span class="ov">${head ? `<b>${head}</b>` : ""}${body ? `<p>${esc(body)}</p>` : ""}</span>`;
+}
+for (const k of Object.keys(SERIES)){
+  document.querySelector(`[data-intro="${k}"]`).textContent = SERIES[k].intro;
+  const g = document.querySelector(`[data-grid="${k}"]`);
+  if (!SERIES[k].oeuvres.length){ g.outerHTML = `<p class="empty">${esc(SERIES[k].vide || "Les œuvres de cette série seront bientôt en ligne.")}</p>`; continue; }
+  g.innerHTML = SERIES[k].oeuvres.map((o, i) =>
+    `<button class="work" data-k="${k}" data-i="${i}" aria-label="Voir ${esc(o.titre || SERIES[k].titre + " " + (i + 1))}">${artBox(k, i).replace(/<\/div>$/, overlay(o) + "</div>")}<p class="cap">${caption(o)}</p></button>`).join("");
+}
+document.querySelectorAll(".work").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.k === "video") { play(+b.dataset.i, true); } else openLb(b.dataset.k, +b.dataset.i);
+}));
+function play(i, scroll){
+  const list = SERIES.video.oeuvres, o = list[i]; if (!o) return;
+  const yt = ytId(o.youtube);
+  document.getElementById("player").innerHTML = `<div class="scr${o.vertical ? " v" : ""}">${CAN_EMBED
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0${scroll ? "&autoplay=1" : ""}" title="${esc(o.titre || "Vidéo")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+      : `<div class="off"><span>Cette vidéo se lit sur YouTube.</span><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Regarder sur YouTube</a></div>`}</div>
+    <div class="info"><h2><bdi>${esc(o.titre || "Vidéo")}</bdi></h2><p class="cap">${[o.annee, o.lieu, o.technique].filter(Boolean).map(esc).join(", ")}</p>${o.description ? `<div class="txt">${esc(o.description)}</div>` : ""}</div>`;
+  document.querySelectorAll('.work[data-k="video"]').forEach(w => w.classList.toggle("now", +w.dataset.i === i));
+  if (scroll) document.getElementById("player").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---- visionneuse ---- */
+const CAN_EMBED = /^https?:$/.test(location.protocol) && location.origin !== "null" && !/claude|anthropic/i.test(location.hostname);
+function fitYt(){
+  const b = document.querySelector("#lb-stage .ytbox"); if (!b) return;
+  const st = document.getElementById("lb-stage"), cs = getComputedStyle(st);
+  const W = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const H = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const r = parseFloat(b.dataset.r); const w = Math.max(0, Math.min(W, H * r));
+  b.style.width = w + "px"; b.style.height = (w / r) + "px";
+}
+window.addEventListener("resize", fitYt);
+const lb = document.getElementById("lb");
+let cur = null, lastFocus = null;
+function showLb(){
+  const list = SERIES[cur.k].oeuvres;
+  const yt = ytId(list[cur.i].youtube);
+  document.getElementById("lb-stage").innerHTML = yt
+    ? `<div class="ytbox" data-r="${list[cur.i].vertical ? 9/16 : 16/9}">${CAN_EMBED
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${esc(list[cur.i].titre || "Vidéo")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+        : `<div class="off"><span>Cette vidéo se lit sur YouTube.</span><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Regarder sur YouTube</a></div>`}</div>`
+    : visual(cur.k, cur.i);
+  fitYt();
+  const o = list[cur.i];
+  document.getElementById("lb-cap").innerHTML = caption(o) + (o.technique ? "<br>" + esc(o.technique) : "") + (o.description ? `<span class="desc" style="display:block">${esc(o.description)}</span>` : "") + (yt ? `<br><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">Voir sur YouTube</a>` : "");
+  document.getElementById("lb-n").textContent = `${SERIES[cur.k].titre}, ${cur.i + 1} / ${list.length}`;
+}
+function openLb(k, i){ cur = { k, i }; lastFocus = document.activeElement; showLb(); lb.classList.add("on"); fitYt(); document.getElementById("lb-x").focus(); }
+function closeLb(){ lb.classList.remove("on"); cur = null; if (lastFocus) lastFocus.focus(); }
+function step(d){ const n = SERIES[cur.k].oeuvres.length; cur.i = (cur.i + d + n) % n; showLb(); }
+document.getElementById("lb-x").onclick = closeLb;
+document.getElementById("lb-p").onclick = () => step(-1);
+document.getElementById("lb-nx").onclick = () => step(1);
+document.getElementById("lb-stage").onclick = e => { if (e.target.id === "lb-stage") closeLb(); };
+document.addEventListener("keydown", e => {
+  if (!cur) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
+
+/* ---- menu téléphone ---- */
+const menu = document.getElementById("menu"), burger = document.getElementById("burger");
+burger.onclick = () => { const on = menu.classList.toggle("on"); burger.setAttribute("aria-expanded", on); burger.textContent = on ? "Fermer" : "Menu"; };
+
+/* ---- navigation entre les pages ---- */
+function route(){
+  let id = location.hash.slice(1) || "home";
+  if (!document.getElementById("p-" + id)) id = "home";
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + id));
+  const parent = SERIES[id] ? "galerie" : null;
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.r === id || a.dataset.r === parent));
+  menu.classList.remove("on"); burger.textContent = "Menu"; burger.setAttribute("aria-expanded", false);
+  if (cur) closeLb();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+if (SERIES.video.oeuvres.length) play(0, false);
+route();
+}
+</script>
+</body>
+</html>
