@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script>try{if((new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang"))==="en")document.documentElement.lang="en"}catch(e){}</script>
 <style>
 /* VOICE  hushed, an exhibition space: white walls, small labels, the works speak
    IDEA   a gallery wall with cartels (the small printed labels beside each work)
@@ -171,20 +172,28 @@ h2{font-size:17px;font-weight:400;margin:0 0 8px}
 }
 @media (max-width:600px){.cvrow{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media (max-width:400px){.grid{grid-template-columns:minmax(0,1fr)}}
+html[lang=fr] [data-l=en],html[lang=en] [data-l=fr]{display:none!important}
+.lang{font-size:13px;color:var(--mute);letter-spacing:.04em}
+.lang b{font-weight:400;color:var(--ink)}
+.lang button{padding:4px 2px;min-height:32px}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:400}
+.top .lang{margin-left:auto;margin-right:16px}
 </style>
 </head>
 <body>
 
 <!-- ===== MENU (ordinateur) ===== -->
 <aside class="side">
-  <a class="name" href="#home">DEMAone<small>Calligraffiti, muralisme</small></a>
+  <a class="name" href="#home">DEMAone<small><span data-l="fr">Calligraffiti, muralisme</span><span data-l="en">Calligraffiti, murals</span></small></a>
   <nav><ul id="nav1"></ul></nav>
+  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-set="fr">FR</button> / <button type="button" data-set="en">EN</button></div>
   <footer>© 2026 DEMAone</footer>
 </aside>
 
 <!-- ===== MENU (téléphone) ===== -->
 <header class="top">
   <a class="name" href="#home">DEMAone</a>
+  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-set="fr">FR</button> / <button type="button" data-set="en">EN</button></div>
   <button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <div class="menu" id="menu"><nav><ul id="nav2"></ul></nav></div>
@@ -197,8 +206,9 @@ h2{font-size:17px;font-weight:400;margin:0 0 8px}
       <div class="art" id="hero-art"></div>
       <p class="cap" id="hero-cap" style="font-size:12px"></p>
       <div class="intro">
-        <p>DEMAone est un artiste contemporain belgo-marocain, figure du calligraffiti : une discipline qui fusionne graffiti urbain et calligraphie traditionnelle. Entre fresques, encres sur papier et installations en plexiglas, son travail fait dialoguer Orient et Occident à travers l’entrelacement des écritures latines et arabes.</p>
-        <a class="more" href="#about">En savoir plus sur l’artiste <span aria-hidden="true">→</span></a>
+        <p data-l="fr">DEMAone est un artiste contemporain belgo-marocain, figure du calligraffiti : une discipline qui fusionne graffiti urbain et calligraphie traditionnelle. Entre fresques, encres sur papier et installations en plexiglas, son travail fait dialoguer Orient et Occident à travers l’entrelacement des écritures latines et arabes.</p>
+        <p data-l="en">DEMAone is a contemporary Belgian-Moroccan artist and a leading figure of calligraffiti, a discipline that fuses urban graffiti with traditional calligraphy. Across murals, ink on paper and plexiglass installations, his work brings East and West into dialogue by interweaving Latin and Arabic scripts.</p>
+        <a class="more" href="#about"><span data-l="fr">En savoir plus sur l’artiste</span><span data-l="en">More about the artist</span> <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <p class="quote">Urban art is a canvas for the city’s soul and its people’s voices.</p>
@@ -210,45 +220,49 @@ h2{font-size:17px;font-weight:400;margin:0 0 8px}
     <h1>About</h1>
     <div class="about">
       <!-- Pour mettre un portrait : remplacer l'image ci-dessous par images/portrait.jpg -->
-      <div class="portrait" style="background:#fff"><img src="images/calligraphie-dema.jpg" alt="Calligraphie de DEMAone, encre noire sur papier" style="object-fit:contain"></div>
+      <div class="portrait" style="background:#fff"><img src="images/calligraphie-dema.jpg" alt="Calligraphie de DEMAone, encre noire sur papier / Calligraphy by DEMAone, black ink on paper" style="object-fit:contain"></div>
       <div class="prose">
-        <p>DEMAone est un artiste contemporain belgo-marocain qui s’est imposé comme une figure majeure du calligraffiti, une discipline artistique innovante fusionnant graffiti urbain et calligraphie traditionnelle. Son travail se distingue par une approche unique qui transcende les frontières culturelles, créant un dialogue visuel saisissant entre Orient et Occident à travers l’entrelacement des écritures latines et arabes.</p>
-        <p>Dans ses œuvres, l’artiste déploie une gestuelle à la fois spontanée et maîtrisée, où la vivacité du street art rencontre l’élégance millénaire de la calligraphie. Cette symbiose donne naissance à des compositions qui captent le regard par leur dynamisme tout en invitant à une lecture plus profonde des symboles et des sens qu’elles véhiculent.</p>
-        <p>Sa fresque emblématique «&nbsp;Diversity is power&nbsp;», réalisée en collaboration avec les jeunes de l’ASBL Calame et inaugurée au prestigieux Palais des Beaux-Arts de Bruxelles (BOZAR) en présence du Roi, illustre parfaitement sa vision artistique. Cette œuvre célèbre la diversité culturelle comme source de créativité et de cohésion sociale, thème central dans sa démarche artistique.</p>
-        <p>DEMAONE repousse constamment les limites de son art en explorant de nouveaux supports et techniques. Ses installations en plexiglass témoignent de cette recherche d’innovation, conjuguant transparence et opacité pour créer des œuvres narratives qui questionnent notre perception de l’espace et de la matière. À travers ces créations, il établit un pont entre héritage calligraphique et expression contemporaine, affirmant une signature artistique résolument tournée vers l’avenir.</p>
+        <p data-l="fr">DEMAone est un artiste contemporain belgo-marocain qui s’est imposé comme une figure majeure du calligraffiti, une discipline artistique innovante fusionnant graffiti urbain et calligraphie traditionnelle. Son travail se distingue par une approche unique qui transcende les frontières culturelles, créant un dialogue visuel saisissant entre Orient et Occident à travers l’entrelacement des écritures latines et arabes.</p>
+        <p data-l="fr">Dans ses œuvres, l’artiste déploie une gestuelle à la fois spontanée et maîtrisée, où la vivacité du street art rencontre l’élégance millénaire de la calligraphie. Cette symbiose donne naissance à des compositions qui captent le regard par leur dynamisme tout en invitant à une lecture plus profonde des symboles et des sens qu’elles véhiculent.</p>
+        <p data-l="fr">Sa fresque emblématique «&nbsp;Diversity is power&nbsp;», réalisée en collaboration avec les jeunes de l’ASBL Calame et inaugurée au prestigieux Palais des Beaux-Arts de Bruxelles (BOZAR) en présence du Roi, illustre parfaitement sa vision artistique. Cette œuvre célèbre la diversité culturelle comme source de créativité et de cohésion sociale, thème central dans sa démarche artistique.</p>
+        <p data-l="fr">DEMAONE repousse constamment les limites de son art en explorant de nouveaux supports et techniques. Ses installations en plexiglass témoignent de cette recherche d’innovation, conjuguant transparence et opacité pour créer des œuvres narratives qui questionnent notre perception de l’espace et de la matière. À travers ces créations, il établit un pont entre héritage calligraphique et expression contemporaine, affirmant une signature artistique résolument tournée vers l’avenir.</p>
+        <p data-l="en">DEMAone is a contemporary Belgian-Moroccan artist who has become a major figure of calligraffiti, an innovative art form that fuses urban graffiti with traditional calligraphy. His work stands out for a unique approach that crosses cultural borders, creating a striking visual dialogue between East and West by interweaving Latin and Arabic scripts.</p>
+        <p data-l="en">In his works, the artist unfolds a gesture that is both spontaneous and controlled, where the liveliness of street art meets the age-old elegance of calligraphy. This union gives rise to compositions that catch the eye with their energy while inviting a deeper reading of the symbols and meanings they carry.</p>
+        <p data-l="en">His landmark mural “Diversity is power”, created with young people from the non-profit Calame and unveiled at the Palais des Beaux-Arts in Brussels (BOZAR) in the presence of the King, perfectly illustrates his artistic vision. The work celebrates cultural diversity as a source of creativity and social cohesion, a central theme of his practice.</p>
+        <p data-l="en">DEMAONE constantly pushes the limits of his art by exploring new media and techniques. His plexiglass installations reflect this search for innovation, combining transparency and opacity to create narrative works that question how we perceive space and matter. Through these creations, he builds a bridge between calligraphic heritage and contemporary expression, affirming an artistic signature firmly turned towards the future.</p>
       </div>
     </div>
-    <div class="cv"><h2>Parcours</h2><div id="cv"></div></div>
+    <div class="cv"><h2><span data-l="fr">Parcours</span><span data-l="en">Career</span></h2><div id="cv"></div></div>
   </section>
 
   <!-- ===== STATEMENT ===== -->
   <section class="page" id="p-statement">
     <h1>Statement</h1>
     <p class="quote" style="margin-top:0">Urban art is a canvas for the city’s soul and its people’s voices.</p>
-    <p class="note">Le texte de démarche complet sera ajouté ici.</p>
+    <p class="note"><span data-l="fr">Le texte de démarche complet sera ajouté ici.</span><span data-l="en">The full artist statement will be added here.</span></p>
   </section>
 
   <!-- ===== GALERIE (vue d'ensemble) ===== -->
   <section class="page" id="p-galerie">
-    <h1>Galerie</h1>
+    <h1><span data-l="fr">Galerie</span><span data-l="en">Gallery</span></h1>
     <div class="series" id="series2" style="margin-top:0"></div>
   </section>
 
   <!-- ===== FRESQUES / PRINTS / ENCRES (remplies par le script) ===== -->
-  <section class="page" id="p-fresques"><h1>Fresques</h1><p class="lead" data-intro="fresques"></p><div class="grid" data-grid="fresques"></div></section>
+  <section class="page" id="p-fresques"><h1><span data-l="fr">Fresques</span><span data-l="en">Murals</span></h1><p class="lead" data-intro="fresques"></p><div class="grid" data-grid="fresques"></div></section>
   <section class="page" id="p-installations"><h1>Installations</h1><p class="lead" data-intro="installations"></p><div class="grid" data-grid="installations"></div></section>
-  <section class="page" id="p-video"><h1>Vidéo</h1><p class="lead" data-intro="video"></p><div class="player" id="player"></div><div class="grid" data-grid="video"></div></section>
-  <section class="page" id="p-encres"><h1>Encres</h1><p class="lead" data-intro="encres"></p><div class="grid" data-grid="encres"></div></section>
+  <section class="page" id="p-video"><h1><span data-l="fr">Vidéo</span><span data-l="en">Video</span></h1><p class="lead" data-intro="video"></p><div class="player" id="player"></div><div class="grid" data-grid="video"></div></section>
+  <section class="page" id="p-encres"><h1><span data-l="fr">Encres</span><span data-l="en">Inks</span></h1><p class="lead" data-intro="encres"></p><div class="grid" data-grid="encres"></div></section>
 
   <!-- ===== CONTACT ===== -->
   <section class="page" id="p-contact">
     <h1>Contact</h1>
-    <p class="lead" style="margin-top:0">Pour une commande de fresque, une installation, une exposition ou un projet avec des jeunes, écrivez-moi.</p>
+    <p class="lead" style="margin-top:0"><span data-l="fr">Pour une commande de fresque, une installation, une exposition ou un projet avec des jeunes, écrivez-moi.</span><span data-l="en">For a mural commission, an installation, an exhibition or a project with young people, get in touch.</span></p>
     <div class="contact">
       <div><p class="k">E-mail</p><p><a href="mailto:demaone@gmail.com">demaone@gmail.com</a></p></div>
-      <div><p class="k">Téléphone</p><p><a href="tel:+32493110121">+32 493 11 01 21</a></p></div>
+      <div><p class="k"><span data-l="fr">Téléphone</span><span data-l="en">Phone</span></p><p><a href="tel:+32493110121">+32 493 11 01 21</a></p></div>
       <div><p class="k">Instagram</p><p><a href="https://www.instagram.com/demacnn/" target="_blank" rel="noopener">@demacnn</a></p></div>
-      <div><p class="k">Basé à</p><p>Bruxelles, Belgique</p></div>
+      <div><p class="k"><span data-l="fr">Basé à</span><span data-l="en">Based in</span></p><p><span data-l="fr">Bruxelles, Belgique</span><span data-l="en">Brussels, Belgium</span></p></div>
     </div>
   </section>
 </main>
@@ -271,96 +285,99 @@ h2{font-size:17px;font-weight:400;margin:0 0 8px}
    ========================================================= */
 const SERIES = {
   fresques: {
+    titre_en: "Murals", intro_en: "Murals and urban projects, in Belgium and abroad.",
     titre: "Fresques",
     intro: "Murales et projets urbains, en Belgique et à l'étranger.",
     oeuvres: [
-      { titre: "Soul of my soul", annee: "2024", lieu: "Kampala, Ouganda", technique: "Fresque murale", format: "", image: "images/fresques/soul-of-my-soul.jpg", vignette: "images/fresques/vignettes/soul-of-my-soul.jpg",
+      { titre: "Soul of my soul", lieu_en: "Kampala, Uganda", technique_en: "Mural", annee: "2024", lieu: "Kampala, Ouganda", technique: "Fresque murale", format: "", image: "images/fresques/soul-of-my-soul.jpg", vignette: "images/fresques/vignettes/soul-of-my-soul.jpg",
         description: "" },
-      { titre: "Change of perception", annee: "2024", lieu: "Bruxelles, Belgique", technique: "Fresque murale", format: "26 × 10 m", image: "images/fresques/change-of-perception.jpg", vignette: "images/fresques/vignettes/change-of-perception.jpg",
+      { titre: "Change of perception", lieu_en: "Brussels, Belgium", technique_en: "Mural", description_en: "A project created for the 100th anniversary of CHU Brugmann hospital, honouring its history, its teams and its role in public health.", annee: "2024", lieu: "Bruxelles, Belgique", technique: "Fresque murale", format: "26 × 10 m", image: "images/fresques/change-of-perception.jpg", vignette: "images/fresques/vignettes/change-of-perception.jpg",
         description: "Projet conçu dans le cadre de la célébration des 100 ans du CHU Brugmann, visant à valoriser son histoire, ses équipes et son rôle au service de la santé publique." },
-      { titre: "Suka mapata / Sky is the limit", annee: "2022", lieu: "Kinshasa, RDC", technique: "Fresque murale", format: "", image: "images/fresques/suka-mapata.jpg", vignette: "images/fresques/vignettes/suka-mapata.jpg",
+      { titre: "Suka mapata / Sky is the limit", lieu_en: "Kinshasa, DR Congo", technique_en: "Mural", annee: "2022", lieu: "Kinshasa, RDC", technique: "Fresque murale", format: "", image: "images/fresques/suka-mapata.jpg", vignette: "images/fresques/vignettes/suka-mapata.jpg",
         description: "" },
-      { titre: "Dansaert legacy", annee: "2020", lieu: "Bruxelles, Belgique", technique: "Terrain de basketball peint", format: "28 × 15 m", image: "images/fresques/dansaert-legacy.jpg", vignette: "images/fresques/vignettes/dansaert-legacy.jpg",
+      { titre: "Dansaert legacy", lieu_en: "Brussels, Belgium", technique_en: "Painted basketball court", description_en: "The project revitalised the basketball court on Place du Nouveau Marché aux Grains, a legendary spot for the game, through the work Dansaert Legacy. The mural turned the space into a vibrant symbol of diversity, energy and urban expression, while strengthening the cultural and sporting identity of the neighbourhood, in partnership with Bball in the Sky.", annee: "2020", lieu: "Bruxelles, Belgique", technique: "Terrain de basketball peint", format: "28 × 15 m", image: "images/fresques/dansaert-legacy.jpg", vignette: "images/fresques/vignettes/dansaert-legacy.jpg",
         description: "Le projet a permis de valoriser le terrain de basketball de la place du Nouveau Marché aux Grains, un lieu mythique du basket grâce à l’œuvre Dansaert Legacy. La fresque réalisée a transformé cet espace en un symbole vibrant de diversité, d’énergie et d’expression urbaine, tout en renforçant l’identité culturelle et sportive du quartier en partenariat avec Bball in the sky." },
-      { titre: "Oulad el hijra / Son of migration", annee: "2019", lieu: "Anvers, Belgique", technique: "Fresque murale", format: "", image: "images/fresques/oulad-el-hijra.jpg", vignette: "images/fresques/vignettes/oulad-el-hijra.jpg",
+      { titre: "Oulad el hijra / Son of migration", lieu_en: "Antwerp, Belgium", technique_en: "Mural", annee: "2019", lieu: "Anvers, Belgique", technique: "Fresque murale", format: "", image: "images/fresques/oulad-el-hijra.jpg", vignette: "images/fresques/vignettes/oulad-el-hijra.jpg",
         description: "" },
-      { titre: "Imaginaire collectif", annee: "2021", lieu: "Site Rempart des Moines, Bruxelles", technique: "Fresque murale", format: "9 × 24 m", image: "images/fresques/imaginaire-collectif.jpg", vignette: "images/fresques/vignettes/imaginaire-collectif.jpg",
+      { titre: "Imaginaire collectif", lieu_en: "Rempart des Moines estate, Brussels", technique_en: "Mural", description_en: "Commissioned by Le Logement Bruxellois, Dema One painted a monumental mural on one of the façades of the Rempart des Moines estate. Combining Arabic calligraphy and graffiti, the work carries the message “Imaginaire collectif” (collective imagination) and draws on conversations and testimonies gathered from the people who live there.\n\nThrough the words “Joy”, “Cool”, “Jeugd”, “Share” and “Evolutie”, taken from residents' answers to the question “What does this neighbourhood mean to you?”, Dema One turns their words and hopes into a collective work. A piece full of positive energy that celebrates the identity, memory and life of the neighbourhood, despite the changes and the gradual rehousing of its residents.", annee: "2021", lieu: "Site Rempart des Moines, Bruxelles", technique: "Fresque murale", format: "9 × 24 m", image: "images/fresques/imaginaire-collectif.jpg", vignette: "images/fresques/vignettes/imaginaire-collectif.jpg",
         description: "À l’initiative du Logement Bruxellois, l’artiste Dema One réalise une fresque monumentale sur l’une des façades du site Rempart des Moines. Mêlant calligraphie arabe et graffiti, l’œuvre porte le message « Imaginaire collectif » et s’inspire des échanges et témoignages recueillis auprès des habitants du quartier.\n\nÀ travers les mots « Joy », « Cool », « Jeugd », « Share » et « Evolutie », issus des témoignages des habitants en réponse à la question « Pour vous, que représente ce quartier ? », Dema One transforme leurs paroles et leurs aspirations en une œuvre collective. Une création porteuse d'énergie positive qui célèbre l'identité, la mémoire et la vie du quartier, malgré les transformations et le relogement progressif de ses habitants." },
-      { titre: "Cynthia Bolingo", annee: "2023", lieu: "Salle de sport Cynthia Bolingo, Bruxelles", technique: "Fresque murale, avec Maïcha", format: "", image: "images/fresques/cynthia-bolingo.jpg", vignette: "images/fresques/vignettes/cynthia-bolingo.jpg",
+      { titre: "Cynthia Bolingo", lieu_en: "Cynthia Bolingo sports hall, Brussels", technique_en: "Mural, with Maïcha", description_en: "Commissioned by the City of Brussels, Dema One and Maïcha created a monumental artwork covering the outer façades of the new Cynthia Bolingo sports hall, opened in May 2023. The work pays tribute to the Belgian sprinter Cynthia Bolingo and tells the story of her dual heritage, between her Congolese roots and her Belgian identity. Through a graphic composition that blends their artistic worlds, the two artists bring cultures, origins and sport into dialogue, making this a work that celebrates diversity and the athlete's journey.", annee: "2023", lieu: "Salle de sport Cynthia Bolingo, Bruxelles", technique: "Fresque murale, avec Maïcha", format: "", image: "images/fresques/cynthia-bolingo.jpg", vignette: "images/fresques/vignettes/cynthia-bolingo.jpg",
         description: "À la demande de la Ville de Bruxelles, Dema One et Maïcha ont réalisé une œuvre artistique monumentale destinée à habiller les façades extérieures de la nouvelle salle de sport Cynthia Bolingo, inaugurée en mai 2023. Cette création rend hommage à la sprinteuse belge Cynthia Bolingo et raconte sa double culture, entre ses racines congolaises et son identité belge. À travers une composition graphique mêlant leurs univers artistiques, les deux artistes mettent en dialogue les cultures, les origines et le sport, faisant de cette intervention une œuvre qui célèbre la diversité et le parcours de l'athlète." },
-      { titre: "Al Hikma / Sagesse", annee: "2022", lieu: "Maison de repos d'Evere, Bruxelles", technique: "Fresque murale, festival Racines 2022", format: "", image: "images/fresques/al-hikma.jpg", vignette: "images/fresques/vignettes/al-hikma.jpg",
+      { titre: "Al Hikma / Sagesse", lieu_en: "Evere care home, Brussels", technique_en: "Mural, Racines festival 2022", description_en: "A work created for the Racines festival 2022, for the Evere care home. This place, filled with the memory and presence of the elderly, invites us to look anew at what we think we know. In contact with those who have lived through time, our certainties slowly crack, and our knowledge turns into questions. For that is what wisdom is: accepting that we cannot understand everything, and learning from those whose lives shed light on our doubts. Al Hikma is this silent dialogue between generations, an invisible transmission woven from listening and humility.", annee: "2022", lieu: "Maison de repos d'Evere, Bruxelles", technique: "Fresque murale, festival Racines 2022", format: "", image: "images/fresques/al-hikma.jpg", vignette: "images/fresques/vignettes/al-hikma.jpg",
         description: "Œuvre réalisée dans le cadre du festival Racines 2022, pour la maison de repos d'Evere. Ce lieu, habité par la mémoire et la présence des aînés, nous invite à poser un regard nouveau sur ce que nous croyons savoir. Au contact de ceux qui ont traversé le temps, nos certitudes se fissurent doucement, et nos connaissances se transforment en questionnements. Car c'est bien là toute la sagesse : accepter de ne pas tout comprendre, et apprendre de ceux qui, par leur vécu, éclairent nos doutes. Al Hikma, c'est ce dialogue silencieux entre les générations, cette transmission invisible qui se tisse dans l'écoute et l'humilité." },
-      { titre: "La Terre est à vous", annee: "2023", lieu: "Artistic Oasis, Bagdad, Irak", technique: "Fresque murale", format: "", image: "images/fresques/la-terre-est-a-vous.jpg", vignette: "images/fresques/vignettes/la-terre-est-a-vous.jpg",
+      { titre: "La Terre est à vous", lieu_en: "Artistic Oasis, Baghdad, Iraq", technique_en: "Mural", description_en: "This mural was born in Baghdad, Iraq, at the very first street art and graffiti festival of the Artistic Oasis. It carries a grave and sacred breath. Its title, “الأرض لكم — The Earth is yours”, is borrowed from the voice of Fairuz, who never stopped singing for Palestine. A tribute to the Palestinian people, it bursts out as a cry of colour and memory in the face of the genocide they are enduring. Where the wall becomes a promise, paint resists forgetting and gives roots back to exile. An act of art and solidarity, because beauty, too, bears witness and resists.", annee: "2023", lieu: "Artistic Oasis, Bagdad, Irak", technique: "Fresque murale", format: "", image: "images/fresques/la-terre-est-a-vous.jpg", vignette: "images/fresques/vignettes/la-terre-est-a-vous.jpg",
         description: "C'est à Bagdad, en Irak, lors du tout premier festival de street-art et de graffiti de l'Artistic Oasis, que cette fresque a vu le jour. Elle porte en elle un souffle grave et sacré. Son titre, « الأرض لكم — La Terre est à vous », est emprunté à la voix de Fairuz, qui n'a jamais cessé de chanter pour la Palestine. En hommage au peuple palestinien, elle jaillit comme un cri de couleur et de mémoire face au génocide qu'il traverse. Là où le mur devient promesse, la peinture empêche l'oubli et redonne des racines à l'exil. Un acte d'art et de solidarité — car la beauté, elle aussi, témoigne et résiste." },
-      { titre: "Les Racines", annee: "2021", lieu: "Darna, Bruxelles", technique: "Fresque murale", format: "", image: "images/fresques/les-racines.jpg", vignette: "images/fresques/vignettes/les-racines.jpg",
+      { titre: "Les Racines", lieu_en: "Darna, Brussels", technique_en: "Mural", description_en: "Commissioned by Darna, the Moroccan-Flemish house of cultures, this work “الجذور / The Roots” supports an essential mission: fostering encounter and dialogue between the Flemish and Moroccan communities of Brussels and all of Flanders. It draws on our heritage and honours what our parents and grandparents passed on, those who left their land to emigrate to Belgium, carried by the hope of a better life and a brighter future for their children. Where memory is written in the gesture, family history becomes a bridge.", annee: "2021", lieu: "Darna, Bruxelles", technique: "Fresque murale", format: "", image: "images/fresques/les-racines.jpg", vignette: "images/fresques/vignettes/les-racines.jpg",
         description: "Née d'une commande de Darna, la maison des cultures maroco-flamande, cette œuvre « الجذور / Les racines » accompagne une mission essentielle : faire naître la rencontre et le dialogue entre les communautés flamandes et marocaines de Bruxelles et de toute la Flandre. Elle puise dans nos héritages et honore la transmission de nos parents et grands-parents — ceux qui ont quitté leur terre pour immigrer en Belgique, portés par l'espoir d'une vie meilleure et d'un avenir plus lumineux pour leurs enfants. Là où la mémoire s'inscrit dans le geste, l'histoire familiale devient trait d'union." },
-      { titre: "Positive vibration", annee: "2019", lieu: "Gand, Belgique", technique: "Fresque murale", format: "10 × 5 m", image: "images/fresques/positive-vibration.jpg", vignette: "images/fresques/vignettes/positive-vibration.jpg",
+      { titre: "Positive vibration", lieu_en: "Ghent, Belgium", technique_en: "Mural", description_en: "I was honoured to take part in the ‘Sorry, Not Sorry’ urban art festival with the ‘Beyond The Lines’ project. This work invites everyone to keep a positive attitude in their daily actions and to persevere in reaching their personal goals. Through it, I hope to inspire a drive to achieve and to surpass oneself, as a reminder that every small step brings us closer to our dreams.", annee: "2019", lieu: "Gand, Belgique", technique: "Fresque murale", format: "10 × 5 m", image: "images/fresques/positive-vibration.jpg", vignette: "images/fresques/vignettes/positive-vibration.jpg",
         description: "J’ai eu l’honneur de prendre part au Festival d’Art Urbain ‘Sorry, Not Sorry’ avec le projet ‘Beyond The Lines’. Cette œuvre invite chacun à cultiver une attitude positive dans ses actions quotidiennes et à persévérer dans la réalisation de ses objectifs personnels. À travers elle, je souhaite inspirer une dynamique d’accomplissement et de dépassement de soi, rappelant que chaque petit pas nous rapproche de nos rêves." },
-      { titre: "First", annee: "2018", lieu: "Shoreditch, Londres, Royaume-Uni", technique: "Fresque murale", format: "8 × 3 m", image: "images/fresques/first.jpg", vignette: "images/fresques/vignettes/first.jpg",
+      { titre: "First", lieu_en: "Shoreditch, London, United Kingdom", technique_en: "Mural", description_en: "This mural, created in partnership with Global Street Art, comes to life in the heart of Shoreditch, the iconic home of London street art. The work shows the power of artistic collaboration and embodies the core values of the project: urban creativity, collective spirit and artistic energy.", annee: "2018", lieu: "Shoreditch, Londres, Royaume-Uni", technique: "Fresque murale", format: "8 × 3 m", image: "images/fresques/first.jpg", vignette: "images/fresques/vignettes/first.jpg",
         description: "Cette fresque, réalisée en partenariat avec l’association Global Street Art, prend vie au cœur de Shoreditch, le quartier emblématique du street art londonien. L’œuvre témoigne de la puissance de la collaboration artistique tout en incarnant les valeurs fondamentales du projet : créativité urbaine, esprit collectif et dynamisme artistique." }
     ]
   },
   installations: {
+    titre_en: "Installations", intro_en: "Plexiglass, cut wood, light and photography.",
     titre: "Installations",
     intro: "Plexiglas, bois découpé, lumière et photographie.",
     oeuvres: [
-      { titre: "Art don't sleep", annee: "2026", lieu: "", technique: "Installation en plexiglas", format: "", image: "images/installations/art-dont-sleep.jpg",
+      { titre: "Art don't sleep", technique_en: "Plexiglass installation", annee: "2026", lieu: "", technique: "Installation en plexiglas", format: "", image: "images/installations/art-dont-sleep.jpg",
         description: "" },
-      { titre: "L’art est résistance", annee: "2025", lieu: "Exposition collective CNN360, Bruxelles", technique: "Découpe bois et suspensions plexiglas", format: "", image: "images/installations/l-art-est-resistance.jpg",
+      { titre: "L’art est résistance", lieu_en: "CNN360 group exhibition, Brussels", technique_en: "Cut wood and suspended plexiglass", description_en: "The installation L’art est résistance (Art is resistance), shown in the CNN360 group exhibition, questions the role of art as a space for expression, memory and resistance in the face of social and cultural tensions.", annee: "2025", lieu: "Exposition collective CNN360, Bruxelles", technique: "Découpe bois et suspensions plexiglas", format: "", image: "images/installations/l-art-est-resistance.jpg",
         description: "L’installation L’art est résistance, présentée dans le cadre de l’exposition collective CNN360, interroge le rôle de l’art comme espace d’expression, de mémoire et de résistance face aux tensions sociales et culturelles." },
-      { titre: "Compassion", annee: "2025", lieu: "Exposition collective, MAS Museum, Anvers", technique: "Découpe bois et suspensions plexiglas", format: "", image: "images/installations/compassion.jpg",
+      { titre: "Compassion", lieu_en: "Group exhibition, MAS Museum, Antwerp", technique_en: "Cut wood and suspended plexiglass", description_en: "“He is not a believer who eats his fill while his neighbour beside him goes hungry.” Feeling or showing compassion is part of being human and has many sides. The exhibition “Compassion” shows how we express it across eras, cultures and world views.", annee: "2025", lieu: "Exposition collective, MAS Museum, Anvers", technique: "Découpe bois et suspensions plexiglas", format: "", image: "images/installations/compassion.jpg",
         description: "« Celui qui mange jusqu’à être rassasié alors que son voisin, à ses côtés, a faim, n’est pas un croyant. » Ressentir ou montrer de la compassion est propre à l’être humain et a de nombreuses facettes. L’exposition « Compassion » montre comment nous l’exprimons à travers les époques, les cultures et les visions du monde." },
-      { titre: "Kalila wa Dimna", annee: "2022", lieu: "", technique: "Plexiglas gravé, lumière et couleur", format: "", image: "images/installations/kalila-wa-dimna.jpg",
+      { titre: "Kalila wa Dimna", technique_en: "Etched plexiglass, light and colour", annee: "2022", lieu: "", technique: "Plexiglas gravé, lumière et couleur", format: "", image: "images/installations/kalila-wa-dimna.jpg",
         description: "Installation is an exploration of friendship in all its forms through a play with light, colours and transparency - a friendship between Kalila wa Dimna’s ‘Four Friends’ the deer, the mouse, the turtle, and the crow. Each friend is depicted on etched plexiglass pieces inspired by Islamic geometry and manuscript painting." },
-      { titre: "La religion est amour", annee: "2020", lieu: "Wollah, Van Eyck Was Here !, Gand. Avec Beyond the Lines et VOEM", technique: "Plexiglas découpe laser et photos sur toiles transparentes", format: "", image: "images/installations/la-religion-est-amour.jpg",
+      { titre: "La religion est amour", lieu_en: "Wollah, Van Eyck Was Here!, Ghent. With Beyond the Lines and VOEM", technique_en: "Laser-cut plexiglass and photographs on transparent canvas", description_en: "For the event ‘Wollah, Van Eyck Was Here!’, Yannick Sas and I created an art installation combining plexiglass and photography. At its heart is a collaborative process with the people of the neighbourhood, who shared with us their personal vision of the divine. Through a play of reflections and perspectives, the installation creates a mise en abyme in which the residents themselves become icons, opening a deep meditation on contemporary spirituality and the social bond that unites the community.", annee: "2020", lieu: "Wollah, Van Eyck Was Here !, Gand. Avec Beyond the Lines et VOEM", technique: "Plexiglas découpe laser et photos sur toiles transparentes", format: "", image: "images/installations/la-religion-est-amour.jpg",
         description: "Pour l’événement ‘Wollah, Van Eyck Was Here !’, Yannick Sas et moi avons créé une installation artistique fusionnant plexiglas et photographie. Au cœur de cette œuvre se trouve une démarche collaborative unique avec les habitants du quartier, qui nous ont confié leur vision personnelle du divin. À travers un jeu de reflets et de perspectives, l’installation crée une mise en abyme où les habitants deviennent eux-mêmes icônes, ouvrant ainsi une méditation profonde sur la spiritualité contemporaine et le lien social qui unit la communauté." }
     ]
   },
   /* Vidéos : coller le lien YouTube, par ex. { titre: "Fresque en cours", annee: "2024", youtube: "https://youtu.be/XXXXXXXXXXX" } */
-  video: { titre: "Vidéo", intro: "", oeuvres: [
-      { titre: "Mémoire tatouée", annee: "2014", lieu: "Espace Magh, Bruxelles", technique: "Exposition, installation", format: "", youtube: "https://www.youtube.com/watch?v=xdycOcbTK5s",
+  video: { titre: "Vidéo", titre_en: "Video", intro: "", intro_en: "", oeuvres: [
+      { titre: "Mémoire tatouée", lieu_en: "Espace Magh, Brussels", technique_en: "Exhibition, installation", description_en: "This exhibition evokes the space and time that have passed since the large-scale arrival of Moroccan immigration. An installation that tells a story, many stories, life journeys. Those that lead to a path chosen or not, those that command respect and stand out.\n\nA structure meant to be a plural object, telling many stories through texts, sounds and light. A reminder of our roots, of the rhythms that tell of a migration and of our questions.\n\nStarting from Abdelkébir Khatibi's text La Mémoire tatouée (Tattooed Memory), fragments of text and words are chosen to build another story, that of this immigration. To draw its curves, its outlines, ideograms, vowels and consonants. Videos that tell of immigration, sounds that set the scene, colours that warm the heart, and encounters to be moved and to remember, to laugh and to reflect on our place in this city and this land.", annee: "2014", lieu: "Espace Magh, Bruxelles", technique: "Exposition, installation", format: "", youtube: "https://www.youtube.com/watch?v=xdycOcbTK5s",
         description: "Cette exposition évoque l'espace et le temps écoulés depuis l'arrivée massive de l'immigration marocaine. Une installation pour se faire raconter une histoire, des histoires, des trajectoires de vies. Celles qui aboutissent à un cheminement voulu ou non, celles qui forcent le respect et qui s'imposent.\n\nUne structure qui veut être un objet pluriel, qui raconte de multiples histoires sous forme de textes, de sons et de lumières. Un rappel de nos racines, de nos rythmes qui narrent une transhumance et nos questionnements.\n\nA partir du texte d'Abdelkébir Khatibi, La Mémoire tatouée, des fragments de textes et de mots sont sélectionnés pour construire une autre histoire, celle de cette immigration. Pour en dessiner des courbes, des contours, des idéogrammes, des voyelles et des consonnes. Des vidéos qui racontent l'immigration, des sons qui plantent le décor, des couleurs qui réchauffent les coeurs et des rencontres pour s'émouvoir et se souvenir, pour rire et pour réfléchir sur notre espace au sein de cette ville et de ce territoire." },
-      { titre: "Dansaert Legacy", annee: "2020", lieu: "Place du Nouveau Marché aux Grains, Bruxelles", technique: "", format: "", youtube: "https://www.youtube.com/shorts/jWiwaUsyyu0", vertical: true,
+      { titre: "Dansaert Legacy", lieu_en: "Place du Nouveau Marché aux Grains, Brussels", description_en: "A mural on the iconic basketball court of Place du Nouveau Marché aux Grains, in the Dansaert neighbourhood of Brussels. Led by the organisation Bball in the Sky and the Brussels artist Dema One, the project brings urban art and basketball culture together by giving a new visual identity to this historic meeting place. Having grown up in the neighbourhood, with a close bond to basketball and graffiti culture, Dema One brings a personal dimension to the work. Through his graphic language, he turns the court into a space of artistic expression that celebrates outdoor sport, encourages encounters between generations and cultures, and reaffirms the role of street art in reclaiming public space in a positive way.", annee: "2020", lieu: "Place du Nouveau Marché aux Grains, Bruxelles", technique: "", format: "", youtube: "https://www.youtube.com/shorts/jWiwaUsyyu0", vertical: true,
         description: "Une fresque artistique sur le terrain de basket emblématique de la place du Nouveau Marché aux Grains, dans le quartier Dansaert à Bruxelles. Portée par l’organisation Bball in the Sky et l’artiste bruxellois Dema One, cette initiative vise à faire dialoguer l’art urbain et la culture basket en donnant une nouvelle identité visuelle à cet espace de rencontre historique. Ayant grandi dans le quartier et entretenant un lien particulier avec la culture du basket et du graffiti, Dema One apporte une dimension personnelle à cette intervention. À travers son langage graphique, il transforme le terrain en un espace d’expression artistique qui valorise la pratique sportive en plein air, encourage les rencontres entre générations et cultures et réaffirme le rôle du street art dans la réappropriation positive de l’espace public." },
-      { titre: "Strange Fruits", annee: "2020", lieu: "", technique: "Calligraphie", format: "", youtube: "https://youtu.be/iRRval5osvI",
+      { titre: "Strange Fruits", technique_en: "Calligraphy", description_en: "A calligraphy inspired by Strange Fruit, the iconic song performed by Nina Simone, which denounces racial segregation, racism and the violence suffered by African American communities. Through the calligraphic gesture, the work offers a visual interpretation of this painful memory and pays tribute to the power of art as a means of denunciation, resistance and transmission.", annee: "2020", lieu: "", technique: "Calligraphie", format: "", youtube: "https://youtu.be/iRRval5osvI",
         description: "Calligraphie inspirée de Strange Fruit, chanson emblématique interprétée par Nina Simone, qui dénonce la ségrégation raciale, le racisme et les violences subies par les communautés afro-américaines. À travers le geste calligraphique, l’œuvre propose une interprétation visuelle de cette mémoire douloureuse et rend hommage à la force de l’art comme moyen de dénonciation, de résistance et de transmission." },
-      { titre: "The First", annee: "2018", lieu: "Shoreditch, Londres", technique: "", format: "", youtube: "https://youtu.be/_-OZ9-X7wPE",
+      { titre: "The First", lieu_en: "Shoreditch, London", description_en: "Created in Shoreditch, London, in collaboration with Global Street Art, this work combines the Arabic lettering “الأول” (The First) with an iconic line from the hip-hop group Dilated Peoples: “Worst come to worst, my peoples come first”. A strong phrase that celebrates solidarity, loyalty and the importance of community. With this composition, Dema One brings Arabic calligraphy, hip-hop culture and urban expression together, turning words into a visual language that carries values of sharing, identity and belonging.", annee: "2018", lieu: "Shoreditch, Londres", technique: "", format: "", youtube: "https://youtu.be/_-OZ9-X7wPE",
         description: "Réalisée à Shoreditch, Londres, dans le cadre d’une collaboration avec Global Street Art, cette œuvre associe le lettrage arabe « الأول » (The First) à une citation emblématique du groupe hip-hop Dilated Peoples : « Worst come to worst, my peoples come first ». Une phrase forte qui célèbre la solidarité, la loyauté et l’importance de la communauté. À travers cette composition, Dema One fait dialoguer calligraphie arabe, culture hip-hop et expression urbaine, transformant les mots en un langage visuel qui porte des valeurs de partage, d’identité et d’appartenance." },
-      { titre: "Faith of Love – إيمان الحب", annee: "2020", lieu: "Arteveldehogeschool, campus de Mariakerke, Gand", technique: "", format: "", youtube: "https://youtu.be/46bNKUrA8uE",
+      { titre: "Faith of Love – إيمان الحب", lieu_en: "Arteveldehogeschool, Mariakerke campus, Ghent", description_en: "Created in 2020 for Arteveldehogeschool, on the Mariakerke campus in Ghent, this work by Dema One explores faith and love through the language of Arabic calligraphy. Titled Faith of Love (إيمان الحب), it highlights the universal reach of these values and their power to bring cultures and people closer. Through his calligraphic gesture, Dema One turns Arabic letters into a contemporary graphic composition where tradition, spirituality and urban expression meet.", annee: "2020", lieu: "Arteveldehogeschool, campus de Mariakerke, Gand", technique: "", format: "", youtube: "https://youtu.be/46bNKUrA8uE",
         description: "Réalisée en 2020 pour Arteveldehogeschool, sur le campus de Mariakerke à Gand, cette œuvre de Dema One explore le thème de la foi et de l'amour à travers le langage de la calligraphie arabe. Intitulée Faith of Love (إيمان الحب), elle met en avant la dimension universelle de ces valeurs et leur capacité à rapprocher les cultures et les individus. À travers son geste calligraphique, Dema One transforme les lettres arabes en une composition graphique contemporaine, où tradition, spiritualité et expression urbaine se rencontrent." },
-      { titre: "End of Days", annee: "2020", lieu: "", technique: "Calligraphie sur papier", format: "", youtube: "https://youtu.be/0yZ-cihwOO0",
+      { titre: "End of Days", technique_en: "Calligraphy on paper", description_en: "Made during the Covid-19 period, this calligraphy on paper draws its inspiration from the track End of Days by Vinnie Paz. In a time marked by uncertainty, isolation and questions about the future, Dema One translates the dark, intense atmosphere of the track into a calligraphic composition. The work explores finitude, human fragility and the upheavals of the world, bringing the energy of hip-hop into dialogue with the expressive power of calligraphy.", annee: "2020", lieu: "", technique: "Calligraphie sur papier", format: "", youtube: "https://youtu.be/0yZ-cihwOO0",
         description: "Réalisée durant la période du Covid-19, cette calligraphie sur papier puise son inspiration dans le morceau End of Days de Vinnie Paz. Dans un contexte marqué par l'incertitude, l'isolement et les questionnements sur l'avenir, Dema One transpose l'atmosphère sombre et intense du morceau dans une composition calligraphique. L'œuvre explore les thèmes de la finitude, de la fragilité humaine et des bouleversements du monde, en faisant dialoguer l'énergie du hip-hop avec la puissance expressive de la calligraphie." },
-      { titre: "Tanwir / Illumination", annee: "2019", lieu: "Vrije Universiteit Brussel (VUB), Bruxelles", technique: "", format: "10 × 7 m", youtube: "https://youtube.com/shorts/8S5CMnerchM", vertical: true,
+      { titre: "Tanwir / Illumination", lieu_en: "Vrije Universiteit Brussel (VUB), Brussels", description_en: "Created for the Human Artistic festival, at the heart of the Vrije Universiteit Brussel (VUB), TANWIR, meaning “illumination” in Arabic, is a monumental work by Dema One, 10 metres long and 7 metres high. Through his calligraffiti practice, which combines Arabic calligraphy and contemporary graffiti, the artist brings tradition and modernity, beauty and roughness into dialogue. The work echoes the university's founding values: freedom of thought, free inquiry and universal openness, while affirming the bond between Brussels, its cultural diversity and its university.", annee: "2019", lieu: "Vrije Universiteit Brussel (VUB), Bruxelles", technique: "", format: "10 × 7 m", youtube: "https://youtube.com/shorts/8S5CMnerchM", vertical: true,
         description: "Réalisée dans le cadre du festival Human Artistic, au cœur de la Vrije Universiteit Brussel (VUB), TANWIR, qui signifie « illumination » en arabe, est une œuvre monumentale de Dema One de 10 mètres de long sur 7 mètres de haut. À travers sa pratique du calligraffiti, qui associe calligraphie arabe et graffiti contemporain, l’artiste fait dialoguer tradition et modernité, beauté et rudesse. L'œuvre fait écho aux valeurs fondatrices de l'université : la liberté de pensée, le libre examen et l'ouverture universelle, tout en affirmant le lien entre Bruxelles, sa diversité culturelle et son université." }
-    ], vide: "Les vidéos seront bientôt en ligne." },
+    ], vide: "Les vidéos seront bientôt en ligne.", vide_en: "Videos coming soon." },
   encres: {
+    titre_en: "Inks", intro_en: "Ink calligraphy on paper.",
     titre: "Encres",
     intro: "Calligraphies à l'encre sur papier.",
     fit: "contain",
     oeuvres: [
-      { titre: "Love is Religion", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-01.jpg", vignette: "images/encres/vignettes/calligraphie-01.jpg", description: "" },
-      { titre: "Angel Dust", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-02.jpg", vignette: "images/encres/vignettes/calligraphie-02.jpg", description: "" },
-      { titre: "La dignité ou la mort", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-03.jpg", vignette: "images/encres/vignettes/calligraphie-03.jpg", description: "" },
-      { titre: "5 Pillars", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-04.jpg", vignette: "images/encres/vignettes/calligraphie-04.jpg", description: "" },
-      { titre: "Love", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-05.jpg", vignette: "images/encres/vignettes/calligraphie-05.jpg", description: "" },
-      { titre: "Aïcha", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-06.jpg", vignette: "images/encres/vignettes/calligraphie-06.jpg", description: "" },
-      { titre: "", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-07.jpg", vignette: "images/encres/vignettes/calligraphie-07.jpg", description: "" },
-      { titre: "Palestine libre", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-08.jpg", vignette: "images/encres/vignettes/calligraphie-08.jpg", description: "" },
-      { titre: "Metal Yards", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-09.jpg", vignette: "images/encres/vignettes/calligraphie-09.jpg", description: "" },
-      { titre: "Force Honor Courage", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-10.jpg", vignette: "images/encres/vignettes/calligraphie-10.jpg", description: "" },
-      { titre: "BXL", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-11.jpg", vignette: "images/encres/vignettes/calligraphie-11.jpg", description: "" },
-      { titre: "FCK Da ...", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-12.jpg", vignette: "images/encres/vignettes/calligraphie-12.jpg", description: "" },
-      { titre: "Demaone", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-13.jpg", vignette: "images/encres/vignettes/calligraphie-13.jpg", description: "" },
-      { titre: "Demaone", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-14.jpg", vignette: "images/encres/vignettes/calligraphie-14.jpg", description: "" },
-      { titre: "Time to Revolt", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-15.jpg", vignette: "images/encres/vignettes/calligraphie-15.jpg", description: "" },
-      { titre: "Force et honneur", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-16.jpg", vignette: "images/encres/vignettes/calligraphie-16.jpg", description: "" },
-      { titre: "Eat Love Pray", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-17.jpg", vignette: "images/encres/vignettes/calligraphie-17.jpg", description: "" },
-      { titre: "Inner City Blues", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-18.jpg", vignette: "images/encres/vignettes/calligraphie-18.jpg", description: "" }
+      { titre: "Love is Religion", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-01.jpg", vignette: "images/encres/vignettes/calligraphie-01.jpg", description: "" },
+      { titre: "Angel Dust", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-02.jpg", vignette: "images/encres/vignettes/calligraphie-02.jpg", description: "" },
+      { titre: "La dignité ou la mort", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-03.jpg", vignette: "images/encres/vignettes/calligraphie-03.jpg", description: "" },
+      { titre: "5 Pillars", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-04.jpg", vignette: "images/encres/vignettes/calligraphie-04.jpg", description: "" },
+      { titre: "Love", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-05.jpg", vignette: "images/encres/vignettes/calligraphie-05.jpg", description: "" },
+      { titre: "Aïcha", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-06.jpg", vignette: "images/encres/vignettes/calligraphie-06.jpg", description: "" },
+      { titre: "", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-07.jpg", vignette: "images/encres/vignettes/calligraphie-07.jpg", description: "" },
+      { titre: "Palestine libre", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-08.jpg", vignette: "images/encres/vignettes/calligraphie-08.jpg", description: "" },
+      { titre: "Metal Yards", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-09.jpg", vignette: "images/encres/vignettes/calligraphie-09.jpg", description: "" },
+      { titre: "Force Honor Courage", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-10.jpg", vignette: "images/encres/vignettes/calligraphie-10.jpg", description: "" },
+      { titre: "BXL", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-11.jpg", vignette: "images/encres/vignettes/calligraphie-11.jpg", description: "" },
+      { titre: "FCK Da ...", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-12.jpg", vignette: "images/encres/vignettes/calligraphie-12.jpg", description: "" },
+      { titre: "Demaone", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-13.jpg", vignette: "images/encres/vignettes/calligraphie-13.jpg", description: "" },
+      { titre: "Demaone", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-14.jpg", vignette: "images/encres/vignettes/calligraphie-14.jpg", description: "" },
+      { titre: "Time to Revolt", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-15.jpg", vignette: "images/encres/vignettes/calligraphie-15.jpg", description: "" },
+      { titre: "Force et honneur", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-16.jpg", vignette: "images/encres/vignettes/calligraphie-16.jpg", description: "" },
+      { titre: "Eat Love Pray", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-17.jpg", vignette: "images/encres/vignettes/calligraphie-17.jpg", description: "" },
+      { titre: "Inner City Blues", technique_en: "Ink on paper", annee: "", lieu: "", technique: "Encre sur papier", format: "", image: "images/encres/calligraphie-18.jpg", vignette: "images/encres/vignettes/calligraphie-18.jpg", description: "" }
     ]
   }
 };
 /* Photo de la page d'accueil et son crédit (laisser credit: "" s'il n'y en a pas) */
-const ACCUEIL = { image: "images/demaone-atelier.jpg", alt: "DEMAone en train de calligraphier à l'atelier", credit: "" };
+const ACCUEIL = { image: "images/demaone-atelier.jpg", alt: "DEMAone en train de calligraphier à l'atelier", alt_en: "DEMAone working on a calligraphy in the studio", credit: "" };
 
 /* Parcours (page About) */
 const PARCOURS = [
@@ -375,14 +392,39 @@ const PARCOURS = [
   ["2014 à 2016", ["Festivals à Dakar, Rio de Janeiro et Dubaï", "Exposition « Inkeye », Bruxelles"]],
   ["2012 à 2013", ["« Takin’ It to the Streets », Chicago", "Expositions collectives « Rumi Nations », Washington DC ; « Carte de Visite » avec Mom’s de l’espoir, Bruxelles ; « Kalila wa Dimna », Londres"]]
 ];
+const PARCOURS_EN = [
+  ["2025", ["Solo exhibition “L’art est résistance”, Montpellier, France", "“Art fair”, Istanbul, Turkey", "Group exhibition “CNN360”, Brussels"]],
+  ["2024", ["Group exhibitions “Call It Grafik”, Brussels, and “Gesu is Back”, Saint-Josse", "Festivals “Urban Syndrome”, Dresden, “City Jam Bxl”, Molenbeek, “Haven Wall Jam”, Antwerp", "Murals: Foyer Schaerbeekois, 150 years; “Le Stade” basketball court, Brussels; 60 years of Moroccan immigration, Brussels; CHU Brugmann “Change of Perception”, Schaerbeek"]],
+  ["2023", ["Solo exhibition “Ma Bine Wa Bine”, Brussels", "Festivals “B-Global Indigenous Hip Hop Festival”, Kampala; “Urban Colors”, Conakry; “The Oasis Artistic”, Baghdad; “Parcours Street Art”, Brussels", "Murals: “Respect” basketball court, Anderlecht; “Cynthia Bolingo”, Brussels"]],
+  ["2022", ["Mural, Habiba & Ahmed Foundation, Brussels"]],
+  ["2021", ["Murals: with Kool Koor “Tribute and Respect”, Schaerbeek; “Nature”, La Louvière; “Imaginaire Collectif”, Brussels; Ixelles stadium “Champions”", "Visie tunnel “Liberty”, Mol"]],
+  ["2020", ["Exhibition “Wollah Van Eyck Was Here!”, Ghent", "Murals: “Musée à ciel ouvert”, Toulouse; “Dansaert Legacy”, Brussels; “Beyond the Lines” for Sorry Not Sorry, Ghent; “Diversity is Power”, National Day, Bozar, Brussels; Van Artevelde Hogeschool, Ghent"]],
+  ["2019", ["Festivals “Human(art)istic Festival”, “L’art Court les Rues”, Toulouse, “Hip Hop Warriors”, Meknes", "Murals “Darnafest”, Brussels; “Move forward”, Meknes"]],
+  ["2017 to 2018", ["Murals and exhibitions in Washington, Casablanca, Ghent and elsewhere"]],
+  ["2014 to 2016", ["Festivals in Dakar, Rio de Janeiro and Dubai", "Exhibition “Inkeye”, Brussels"]],
+  ["2012 to 2013", ["“Takin’ It to the Streets”, Chicago", "Group exhibitions “Rumi Nations”, Washington DC; “Carte de Visite” with Mom’s de l’espoir, Brussels; “Kalila wa Dimna”, London"]]
+];
 /* ===================== fin de la partie à modifier ===================== */
+
+/* ---- langue (FR / EN) ---- */
+const EN = document.documentElement.lang === "en";
+const L = (fr, en) => EN ? en : fr;
+if (EN) {
+  const sw = o => { for (const k of Object.keys(o)) if (k.endsWith("_en")) o[k.slice(0, -3)] = o[k]; };
+  for (const k of Object.keys(SERIES)) { sw(SERIES[k]); SERIES[k].oeuvres.forEach(sw); }
+  sw(ACCUEIL); PARCOURS.splice(0, PARCOURS.length, ...PARCOURS_EN);
+}
+document.querySelectorAll(".lang button").forEach(b => {
+  b.setAttribute("aria-pressed", b.dataset.set === (EN ? "en" : "fr"));
+  b.onclick = () => { try { localStorage.setItem("lang", b.dataset.set); } catch(e){} const u = new URL(location.href); u.searchParams.delete("lang"); if (u.href !== location.href) history.replaceState(null, "", u.href); location.reload(); };
+});
 
 /* Tri automatique : de la plus récente à la plus ancienne (les œuvres sans année restent à la fin) */
 for (const k of Object.keys(SERIES)) {
   const yr = o => parseInt(String(o.annee).match(/\d{4}/)?.[0] || "0", 10);
   SERIES[k].oeuvres = SERIES[k].oeuvres.map((o, i) => [o, i]).sort((x, y) => yr(y[0]) - yr(x[0]) || x[1] - y[1]).map(x => x[0]);
 }
-const MENU = [["home","Home"],["about","About"],["statement","Statement"],["galerie","Galerie",["fresques","installations","video","encres"]],["contact","Contact"]];
+const MENU = [["home","Home"],["about","About"],["statement","Statement"],["galerie",L("Galerie","Gallery"),["fresques","installations","video","encres"]],["contact","Contact"]];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---- images provisoires dessinées ---- */
@@ -427,7 +469,7 @@ function ytId(u){ const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|sho
 function visual(kind, i, thumb){
   const o = SERIES[kind].oeuvres[i];
   const yt = ytId(o.youtube);
-  if (yt) return `<img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="${esc(o.titre || "Vidéo")}" loading="lazy" onerror="this.style.visibility='hidden'"><span class="play" aria-hidden="true"></span>`;
+  if (yt) return `<img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="${esc(o.titre || L("Vidéo","Video"))}" loading="lazy" onerror="this.style.visibility='hidden'"><span class="play" aria-hidden="true"></span>`;
   return o.image ? `<img src="${esc(thumb && o.vignette || o.image)}" alt="${esc(o.titre || SERIES[kind].titre)}" loading="lazy">` : placeholder(kind, i);
 }
 function artBox(kind, i){
@@ -449,7 +491,7 @@ document.getElementById("nav2").innerHTML = navHTML;
 document.getElementById("hero-art").innerHTML = `<img src="${esc(ACCUEIL.image)}" alt="${esc(ACCUEIL.alt)}">`;
 document.getElementById("hero-cap").textContent = ACCUEIL.credit;
 const seriesHTML = Object.keys(SERIES).map(k => { const n = SERIES[k].oeuvres.length;
-  return `<a href="#${k}">${n ? artBox(k, n > 1 ? 1 : 0) : `<div class="art blank">Bientôt en ligne</div>`}<h2>${SERIES[k].titre}</h2><p class="cap">${n ? n + (n > 1 ? " œuvres" : " œuvre") : (SERIES[k].vide ? "Bientôt en ligne" : "Série en préparation")}</p></a>`; }).join("");
+  return `<a href="#${k}">${n ? artBox(k, n > 1 ? 1 : 0) : `<div class="art blank">${L("Bientôt en ligne","Coming soon")}</div>`}<h2>${SERIES[k].titre}</h2><p class="cap">${n ? n + (n > 1 ? L(" œuvres"," works") : L(" œuvre"," work")) : (SERIES[k].vide ? L("Bientôt en ligne","Coming soon") : L("Série en préparation","Series in progress"))}</p></a>`; }).join("");
 document.getElementById("series").innerHTML = seriesHTML;
 document.getElementById("series2").innerHTML = seriesHTML;
 document.getElementById("cv").innerHTML = PARCOURS.map(([y, items]) => `<div class="cvrow"><div class="y">${esc(y)}</div><ul>${items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("");
@@ -463,9 +505,9 @@ function overlay(o){
 for (const k of Object.keys(SERIES)){
   document.querySelector(`[data-intro="${k}"]`).textContent = SERIES[k].intro;
   const g = document.querySelector(`[data-grid="${k}"]`);
-  if (!SERIES[k].oeuvres.length){ g.outerHTML = `<p class="empty">${esc(SERIES[k].vide || "Les œuvres de cette série seront bientôt en ligne.")}</p>`; continue; }
+  if (!SERIES[k].oeuvres.length){ g.outerHTML = `<p class="empty">${esc(SERIES[k].vide || L("Les œuvres de cette série seront bientôt en ligne.","Works in this series are coming soon."))}</p>`; continue; }
   g.innerHTML = SERIES[k].oeuvres.map((o, i) =>
-    `<button class="work" data-k="${k}" data-i="${i}" aria-label="Voir ${esc(o.titre || SERIES[k].titre + " " + (i + 1))}">${artBox(k, i).replace(/<\/div>$/, overlay(o) + "</div>")}<p class="cap">${caption(o)}</p></button>`).join("");
+    `<button class="work" data-k="${k}" data-i="${i}" aria-label="${L("Voir","View")} ${esc(o.titre || SERIES[k].titre + " " + (i + 1))}">${artBox(k, i).replace(/<\/div>$/, overlay(o) + "</div>")}<p class="cap">${caption(o)}</p></button>`).join("");
 }
 document.querySelectorAll(".work").forEach(b => b.addEventListener("click", () => {
   if (b.dataset.k === "video") { play(+b.dataset.i, true); } else openLb(b.dataset.k, +b.dataset.i);
@@ -474,9 +516,9 @@ function play(i, scroll){
   const list = SERIES.video.oeuvres, o = list[i]; if (!o) return;
   const yt = ytId(o.youtube);
   document.getElementById("player").innerHTML = `<div class="scr${o.vertical ? " v" : ""}">${CAN_EMBED
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0${scroll ? "&autoplay=1" : ""}" title="${esc(o.titre || "Vidéo")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
-      : `<div class="off"><span>Cette vidéo se lit sur YouTube.</span><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Regarder sur YouTube</a></div>`}</div>
-    <div class="info"><h2><bdi>${esc(o.titre || "Vidéo")}</bdi></h2><p class="cap">${[o.annee, o.lieu, o.technique].filter(Boolean).map(esc).join(", ")}</p>${o.description ? `<div class="txt">${esc(o.description)}</div>` : ""}</div>`;
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0${scroll ? "&autoplay=1" : ""}" title="${esc(o.titre || L("Vidéo","Video"))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+      : `<div class="off"><span>${L("Cette vidéo se lit sur YouTube.","This video plays on YouTube.")}</span><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">${L("Regarder sur YouTube","Watch on YouTube")}</a></div>`}</div>
+    <div class="info"><h2><bdi>${esc(o.titre || L("Vidéo","Video"))}</bdi></h2><p class="cap">${[o.annee, o.lieu, o.technique].filter(Boolean).map(esc).join(", ")}</p>${o.description ? `<div class="txt">${esc(o.description)}</div>` : ""}</div>`;
   document.querySelectorAll('.work[data-k="video"]').forEach(w => w.classList.toggle("now", +w.dataset.i === i));
   if (scroll) document.getElementById("player").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -499,12 +541,12 @@ function showLb(){
   const yt = ytId(list[cur.i].youtube);
   document.getElementById("lb-stage").innerHTML = yt
     ? `<div class="ytbox" data-r="${list[cur.i].vertical ? 9/16 : 16/9}">${CAN_EMBED
-        ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${esc(list[cur.i].titre || "Vidéo")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
-        : `<div class="off"><span>Cette vidéo se lit sur YouTube.</span><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Regarder sur YouTube</a></div>`}</div>`
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${esc(list[cur.i].titre || L("Vidéo","Video"))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+        : `<div class="off"><span>${L("Cette vidéo se lit sur YouTube.","This video plays on YouTube.")}</span><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">${L("Regarder sur YouTube","Watch on YouTube")}</a></div>`}</div>`
     : visual(cur.k, cur.i);
   fitYt();
   const o = list[cur.i];
-  document.getElementById("lb-cap").innerHTML = caption(o) + (o.technique ? "<br>" + esc(o.technique) : "") + (o.description ? `<span class="desc" style="display:block">${esc(o.description)}</span>` : "") + (yt ? `<br><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">Voir sur YouTube</a>` : "");
+  document.getElementById("lb-cap").innerHTML = caption(o) + (o.technique ? "<br>" + esc(o.technique) : "") + (o.description ? `<span class="desc" style="display:block">${esc(o.description)}</span>` : "") + (yt ? `<br><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">${L("Voir sur YouTube","View on YouTube")}</a>` : "");
   document.getElementById("lb-n").textContent = `${SERIES[cur.k].titre}, ${cur.i + 1} / ${list.length}`;
 }
 function openLb(k, i){ cur = { k, i }; lastFocus = document.activeElement; showLb(); lb.classList.add("on"); fitYt(); document.getElementById("lb-x").focus(); }
@@ -514,6 +556,10 @@ document.getElementById("lb-x").onclick = closeLb;
 document.getElementById("lb-p").onclick = () => step(-1);
 document.getElementById("lb-nx").onclick = () => step(1);
 document.getElementById("lb-stage").onclick = e => { if (e.target.id === "lb-stage") closeLb(); };
+const lbx = document.getElementById("lb-x"); lbx.textContent = L("Fermer","Close"); lbx.setAttribute("aria-label", L("Fermer","Close"));
+lb.setAttribute("aria-label", L("Œuvre","Artwork"));
+document.getElementById("lb-p").setAttribute("aria-label", L("Œuvre précédente","Previous work"));
+document.getElementById("lb-nx").setAttribute("aria-label", L("Œuvre suivante","Next work"));
 document.addEventListener("keydown", e => {
   if (!cur) return;
   if (e.key === "Escape") closeLb();
@@ -523,7 +569,7 @@ document.addEventListener("keydown", e => {
 
 /* ---- menu téléphone ---- */
 const menu = document.getElementById("menu"), burger = document.getElementById("burger");
-burger.onclick = () => { const on = menu.classList.toggle("on"); burger.setAttribute("aria-expanded", on); burger.textContent = on ? "Fermer" : "Menu"; };
+burger.onclick = () => { const on = menu.classList.toggle("on"); burger.setAttribute("aria-expanded", on); burger.textContent = on ? L("Fermer","Close") : "Menu"; };
 
 /* ---- navigation entre les pages ---- */
 function route(){
